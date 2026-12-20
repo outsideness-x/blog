@@ -1,0 +1,53 @@
+.set {
+  position: relative;
+  width: min(38%, 465px);
+  aspect-ratio: 2.45;
+  isolation: isolate;
+  pointer-events: none;
+}
+.print {
+  position: absolute;
+  width: 26%;
+  top: 4%;
+  filter: drop-shadow(0 1px 1px #351e1259) drop-shadow(1px 4px 4px #351e1219);
+  transform: rotate(-8deg);
+  left: 19%;
+}
+.print:nth-child(2) {
+  top: 13%;
+  left: 45%;
+  transform: rotate(4deg);
+}
+.print:nth-child(3) {
+  left: 71%;
+  top: 0;
+  transform: rotate(-3deg);
+}
+.sheet {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 8%;
+  background: #fffaf0 url('/sketchbook/paper.webp') center / 230px;
+  mask: radial-gradient(circle, transparent 30%, black 38%) 5.55% 4.55% / 10% 8.333% repeat,
+    linear-gradient(black 0 0) center / 91% 92% no-repeat;
+}
+.print::after {
+  content: "";
+  position: absolute;
+  inset: 7% 8%;
+  background: url('/sketchbook/paper.webp') center / 210px;
+  mix-blend-mode: multiply;
+  opacity: .8;
+}
+.seal {
+  position: absolute;
+  width: 43%;
+  top: 42%;
+  left: -13%;
+  color: #23395f;
+  opacity: .68;
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+  mask: linear-gradient(134deg, #000 35%, #0009 48%, #000 65%, #000b 93%);
+}

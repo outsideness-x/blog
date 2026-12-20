@@ -659,11 +659,6 @@ html[data-lang="ru"] .lang-ru {
   display: inline-block;
   transform: rotate(-3deg);
 }
-.contact-heading > .flower {
-  width: 220px;
-  transform: rotate(15deg);
-  margin-right: 35px;
-}
 .contact-details {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -974,17 +969,15 @@ html[data-lang="ru"] .lang-ru {
   .contact-heading {
     margin: 25px 0 35px;
     position: relative;
-    padding-bottom: 125px;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .contact-heading h1 {
     font-size: clamp(35px, 8.3vw, 60px);
   }
-  .contact-heading > .flower {
-    position: absolute;
-    width: 120px;
-    bottom: -5px;
-    right: 0;
-    margin: 0;
+  .contact-heading > div {
+    width: min(88%, 330px);
+    align-self: flex-end;
   }
   .contact-details {
     grid-template-columns: 1fr;

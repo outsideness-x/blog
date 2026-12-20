@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { T } from "@/components/text";
-import { Flower } from "@/components/project-art";
+import { Postage } from "@/components/postage";
 import { Arrow } from "@/components/marks";
 import { ContactBrief, CopyButton } from "@/components/contact-brief";
 import { Faq } from "@/components/faq";
@@ -39,7 +39,7 @@ export default function Contacts() {
             }
           />
         </h1>
-        <Flower size={280} />
+        <Postage />
       </div>
       <div className="contact-details">
         <div className="contact-lead">

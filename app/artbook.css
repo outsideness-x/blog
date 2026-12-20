@@ -657,6 +657,7 @@
 }
 .postcard-message h2 {
   margin: 18px 0 34px;
+  text-wrap: balance;
   font-size: clamp(30px, 3vw, 42px);
   line-height: 1.12;
   letter-spacing: -0.045em;
@@ -674,7 +675,7 @@
 }
 .postcard-address {
   position: relative;
-  padding: 150px 0 0 40px;
+  padding: 0 0 0 40px;
   display: flex;
   flex-direction: column;
 }
@@ -691,70 +692,10 @@
 .postcard-address a:hover {
   color: var(--blue);
 }
-/* a perforated stamp with the forget-me-not */
-.postcard-stamp {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 96px;
-  height: 116px;
-  padding: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--tape-blue);
-  transform: rotate(4deg);
-  --perf: radial-gradient(circle, #0000 3.3px, #000 3.8px) -6px -6px / 12px 12px
-    round;
-  -webkit-mask:
-    var(--perf),
-    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px)
-      no-repeat;
-  mask:
-    var(--perf),
-    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px)
-      no-repeat;
-  filter: drop-shadow(0 1px 1px #3a2a1a40);
-}
-.postcard-stamp::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid #fcfaf5aa;
-}
-.postcard-stamp .flower {
-  width: 70px;
-  transform: rotate(-12deg);
-}
-/* the postmark, slightly off, in faded ink */
-.postcard-postmark {
-  position: absolute;
-  top: 54px;
-  right: 58px;
-  width: 92px;
-  height: 92px;
-  display: grid;
-  place-items: center;
-  padding: 18px;
-  border: 1.5px solid #52709f99;
-  border-radius: 50%;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-  text-align: center;
-  text-transform: uppercase;
-  color: #52709fcc;
-  transform: rotate(-14deg);
-  mix-blend-mode: multiply;
-}
-.postcard-postmark::after {
-  content: "";
-  position: absolute;
-  right: 86px;
-  top: 30px;
-  width: 120px;
-  height: 30px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cg fill='none' stroke='%2352709f' stroke-opacity='.6' stroke-width='1.4'%3E%3Cpath d='M0 5q7.5-5 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0'/%3E%3Cpath d='M0 15q7.5-5 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0'/%3E%3Cpath d='M0 25q7.5-5 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0'/%3E%3C/g%3E%3C/svg%3E")
-    0 0 / 100% 100%;
+.postcard-address > div {
+  width: min(100%, 340px);
+  align-self: flex-end;
+  margin-bottom: 20px;
 }
 
 @media (max-width: 1100px) {
@@ -817,16 +758,9 @@
     padding: 28px 0 0;
     border-top: 1.5px solid #2b262233;
   }
-  .postcard-stamp {
-    top: -10px;
-    width: 76px;
-    height: 92px;
-  }
-  .postcard-stamp .flower {
-    width: 54px;
-  }
-  .postcard-postmark {
-    display: none;
+  .postcard-address > div {
+    width: min(100%, 270px);
+    align-self: center;
   }
   .artbook .section-heading {
     flex-wrap: wrap;

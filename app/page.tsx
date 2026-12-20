@@ -4,6 +4,7 @@ import Image from "next/image";
 import { T } from "@/components/text";
 import { Arrow, Scribble, InkMark } from "@/components/marks";
 import { Flower } from "@/components/project-art";
+import { Postage } from "@/components/postage";
 import { ProjectCard } from "@/components/project-card";
 import { works } from "@/lib/projects";
 import { Services } from "@/components/services";
@@ -232,12 +233,7 @@ export default function Home() {
             />
           </div>
           <div className="postcard-address">
-            <span className="postcard-stamp" aria-hidden="true">
-              <Flower size={100} />
-            </span>
-            <span className="postcard-postmark" aria-hidden="true">
-              chemical pink · 2026
-            </span>
+            <Postage />
             <p className="eyebrow">
               <T en="WRITE TO" ru="КУДА ПИСАТЬ" />
             </p>

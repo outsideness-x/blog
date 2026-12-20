@@ -294,10 +294,6 @@ html {
   .postcard-address {
     padding-top: 28px;
   }
-  .postcard-address .eyebrow {
-    min-height: 50px;
-    padding-right: 90px;
-  }
   .postcard-address a {
     font-size: clamp(17px, 5vw, 21px);
   }
@@ -410,12 +406,6 @@ html {
   }
   .dialog-close {
     min-height: 44px;
-  }
-  .contact-heading {
-    padding-bottom: 100px;
-  }
-  .contact-heading > .flower {
-    width: 96px;
   }
   .contact-row {
     display: grid;
