@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/projects', '/contacts', '/projects/orot', '/projects/diple', '/projects/inkept', '/projects/chemical', '/playground'];
+const routes = ['/', '/projects', '/contacts', '/projects/orot', '/projects/diple', '/projects/inkept', '/projects/chemical', '/projects/corium', '/playground'];
 const widths = [320, 360, 375, 390, 430, 600, 760, 761, 768, 820, 900, 901, 1024, 1100, 1101, 1440];
 
 for (const route of routes) {

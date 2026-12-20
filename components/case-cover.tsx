@@ -1,19 +1,105 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Project } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
 import { T } from "./text";
-import { Arrow, Asterisk, InkMark } from "./marks";
-import { Flower } from "./project-art";
+import { Arrow, Scribble } from "./marks";
+import { LoopVideo } from "./media";
 import { Device } from "./reel";
+
+function CoverArt({ slug }: { slug: string }) {
+  if (slug === "orot") {
+    return (
+      <>
+        <LoopVideo
+          className="folio-crossing"
+          src="/projects/plates/crossing.mp4"
+          poster="/projects/plates/crossing.webp"
+          width={1680}
+          height={796}
+          label="Night crossing / Ночной переезд"
+        />
+        <Device className="folio-phone" island>
+          <Image
+            className="device-shot"
+            src="/projects/plates/love.webp"
+            fill
+            sizes="(max-width: 700px) 42vw, 310px"
+            alt="OROT — reading 사랑 in the third Hangul lesson"
+            priority
+          />
+        </Device>
+      </>
+    );
+  }
+  if (slug === "diple") {
+    return (
+      <>
+        <Image
+          className="folio-engraving"
+          src="/projects/plates/montanvert.webp"
+          width={2400}
+          height={820}
+          sizes="(max-width: 700px) 180vw, 100vw"
+          alt="A solitary figure above the glacier in chapter X of Frankenstein"
+          priority
+        />
+        <span className="folio-ribbon" aria-hidden="true" />
+        <Device className="folio-phone">
+          <Image
+            className="device-shot"
+            src="/projects/diple/reader.webp"
+            fill
+            sizes="(max-width: 700px) 42vw, 310px"
+            alt="A passage highlighted in Mary Shelley’s Frankenstein in diple"
+            priority
+          />
+        </Device>
+      </>
+    );
+  }
+  return (
+    <>
+      <Image
+        src="/projects/plates/bloom.webp"
+        className="folio-petal"
+        width={2400}
+        height={1200}
+        sizes="(max-width: 700px) 160vw, 100vw"
+        alt="Pencil hatching on the petals of inkept’s forget-me-not"
+        priority
+      />
+      <div className="folio-leaf" aria-hidden="true" />
+      <Image
+        className="folio-botanical"
+        src="/projects/plates/pen.webp"
+        width={800}
+        height={800}
+        alt=""
+        sizes="(max-width: 700px) 21vw, 160px"
+      />
+      <Image
+        className="folio-phone"
+        src="/projects/inkept/iphone-4-board-detail.webp"
+        width={745}
+        height={1600}
+        sizes="(max-width: 700px) 42vw, 310px"
+        alt="Biology cards on the inkept board"
+        priority
+      />
+    </>
+  );
+}
 
 export function CaseCover({ project }: { project: Project }) {
   return (
-    <header className={`case-cover cover-${project.slug}`}>
+    <header className="case-cover folio-cover" id="case-top">
       <div className="cover-topline">
         <Link href="/projects">
-          ← <T en="Selected work" ru="Избранные проекты" />
+          ← <T en="Selected work" ru="Все проекты" />
         </Link>
-        <span>INDEPENDENT PRODUCT / {project.number}</span>
+        <span>
+          <T en="INDEPENDENT PROJECT" ru="СВОЙ ПРОЕКТ" /> / {project.number}
+        </span>
         <span className="cover-links">
           {project.source && (
             <a href={project.source} target="_blank" rel="noreferrer">
@@ -26,154 +112,26 @@ export function CaseCover({ project }: { project: Project }) {
         </span>
       </div>
       <div className="cover-scene">
-        <div className="cover-grid" aria-hidden="true" />
-        <h1>{project.name}</h1>
-        {project.slug === "orot" && (
-          <>
-            <span className="cover-korean hand" aria-hidden="true">
-              오롯
-            </span>
-            <div className="cover-orot-book">
-              <Image
-                src="/projects/orot/cover-1.webp"
-                width={900}
-                height={1592}
-                sizes="(max-width: 760px) 32vw, 330px"
-                alt="OROT — Terminal Station story cover"
-                priority
-              />
-            </div>
-            <Device className="cover-orot-reading" island>
-              <Image
-                className="device-shot"
-                src="/projects/orot/reading-hd.webp"
-                fill
-                sizes="(max-width: 760px) 45vw, 380px"
-                alt="OROT Korean reading interface"
-                priority
-              />
-            </Device>
-            <Device className="cover-orot-grammar" island>
-              <Image
-                className="device-shot"
-                src="/projects/orot/grammar-hd.webp"
-                fill
-                sizes="(max-width: 760px) 40vw, 350px"
-                alt="OROT sentence breakdown"
-                priority
-              />
-            </Device>
-            <span className="cover-stamp">
-              <span>읽다</span>
-              <T
-                en={"READ.\nFEEL.\nUNDERSTAND."}
-                ru={"ЧИТАТЬ.\nЧУВСТВОВАТЬ.\nПОНИМАТЬ."}
-              />
-            </span>
-            <span className="cover-note hand">
-              <T
-                en="the language is in the story ↙"
-                ru="язык живёт в истории ↙"
-              />
-            </span>
-          </>
-        )}
-        {project.slug === "diple" && (
-          <>
-            <span className="cover-diple-quote" aria-hidden="true">
-              “
-            </span>
-            <div className="cover-diple-desktop">
-              <div className="cover-window-bar">
-                <span>● ● ●</span>
-                <span>diple. — your reading room</span>
-                <span><InkMark symbol="↗" /></span>
-              </div>
-              <Image
-                src="/projects/diple/mac-library.webp"
-                width={2400}
-                height={1500}
-                sizes="(max-width: 760px) 100vw, 1000px"
-                alt="diple library on Mac"
-                priority
-              />
-            </div>
-            <div className="cover-diple-reader">
-              <Image
-                src="/projects/diple/reader.webp"
-                width={880}
-                height={1912}
-                sizes="(max-width: 760px) 36vw, 300px"
-                alt="diple reading on iPhone"
-                priority
-              />
-            </div>
-            <span className="cover-bookmark">
-              <span>01</span>
-              <T en={"READ\nMARK\nREMEMBER"} ru={"ЧИТАТЬ\nОТМЕЧАТЬ\nПОМНИТЬ"} />
-            </span>
-            <span className="cover-note hand">
-              <T
-                en="leave a thought in the margin ↙"
-                ru="оставь мысль на полях ↙"
-              />
-            </span>
-          </>
-        )}
-        {project.slug === "inkept" && (
-          <>
-            <span className="cover-inkept-orbit" aria-hidden="true" />
-            <div className="cover-inkept-desktop">
-              <Image
-                src="/projects/inkept/mac-4-board-detail.webp"
-                width={1600}
-                height={994}
-                sizes="(max-width: 760px) 110vw, 1000px"
-                alt="inkept board on Mac"
-                priority
-              />
-            </div>
-            <div className="cover-inkept-phone">
-              <Image
-                src="/projects/inkept/iphone-2-note-detail.webp"
-                width={745}
-                height={1600}
-                sizes="(max-width: 760px) 35vw, 290px"
-                alt="inkept handwritten note interface"
-                priority
-              />
-            </div>
-            <Flower className="cover-inkept-flower" size={340} />
-            <div className="cover-inkept-note hand hand-mixed">
-              <T
-                en={
-                  <>
-                    good ideas
-                    <br />
-                    have roots.
-                  </>
-                }
-                ru={
-                  <>
-                    хорошие мысли
-                    <br />
-                    пускают корни.
-                  </>
-                }
-              />
-              <Asterisk />
-            </div>
-          </>
-        )}
+        <CoverArt slug={project.slug} />
+        <div className="folio-title">
+          <p className="folio-rubric">
+            <T {...project.category} />
+          </p>
+          <h1>
+            {project.name}
+            {project.slug === "orot" && <span lang="ko" aria-hidden="true">오롯</span>}
+            {project.slug === "inkept" && <Scribble />}
+          </h1>
+          <p className="folio-line">
+            <T {...project.line} />
+          </p>
+        </div>
       </div>
       <div className="cover-bottomline">
         <span>
           {project.platform} <span className="cover-divider">/</span>{" "}
           <T en="Design & development" ru="Дизайн и разработка" />
         </span>
-        <p>
-          <T {...project.line} />
-        </p>
         <a href="#case-story">
           <T en="Explore the case" ru="Смотреть кейс" />
           <span>↓</span>

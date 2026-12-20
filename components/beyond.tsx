@@ -4,8 +4,7 @@ import { T } from "./text";
 import { Arrow } from "./marks";
 import { Device } from "./reel";
 
-// The work that isn't an app screen: a typeface, a character, motion.
-export function Beyond({ showTypeface = true }: { showTypeface?: boolean }) {
+export function Beyond() {
   return (
     <section className="beyond page-width">
       <div className="section-heading">
@@ -15,8 +14,8 @@ export function Beyond({ showTypeface = true }: { showTypeface?: boolean }) {
           </p>
           <h2>
             <T
-              en="A typeface, a character, a lot of motion."
-              ru="Шрифт, персонаж и много движения."
+              en="A character in motion."
+              ru="Характер в движении."
             />
           </h2>
         </div>
@@ -25,25 +24,7 @@ export function Beyond({ showTypeface = true }: { showTypeface?: boolean }) {
           <Arrow diagonal />
         </Link>
       </div>
-      <div className={`beyond-grid ${showTypeface ? "" : "beyond-grid-two"}`}>
-        {showTypeface && (
-          <Link href="/projects/chemical" className="beyond-card beyond-type">
-            <div className="beyond-visual" aria-hidden="true">
-              <span className="hand beyond-type-sample">Aa</span>
-              <span className="hand beyond-type-ru">Яя</span>
-              <span className="hand beyond-type-ko">한</span>
-            </div>
-            <div className="beyond-info">
-              <h3>chemical</h3>
-              <p>
-                <T
-                  en="My felt-tip typeface: Latin, Cyrillic and 11,172 Hangul syllables."
-                  ru="Мой шрифт-фломастер: латиница, кириллица и 11 172 слога хангыля."
-                />
-              </p>
-            </div>
-          </Link>
-        )}
+      <div className="beyond-grid">
         <Link
           href="/projects/orot#beyond"
           className="beyond-card beyond-mascot"

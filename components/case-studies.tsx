@@ -1,26 +1,21 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { T } from "./text";
-import { Flower } from "./project-art";
+import { T, type Bilingual } from "./text";
 import { ScreenViewer } from "./screen-viewer";
-import { Asterisk, Scribble, InkMark } from "./marks";
+import { InkMark } from "./marks";
 import { KoreanStudy, MemoryStudy, InkeptViews } from "./interaction-study";
 import { CaseReel, Device, type ReelItem } from "./reel";
 import { LoopVideo } from "./media";
 import { dipleMotion, orotMotion } from "@/lib/motion";
 import { BrandWorld } from "./brand-world";
+import { DipleDesk } from "./diple-desk";
 
 function Chapter({
   number,
   en,
   ru,
   children,
-}: {
-  number: string;
-  en: string;
-  ru: string;
-  children: ReactNode;
-}) {
+}: Bilingual & { number: string; children: ReactNode }) {
   return (
     <div className="chapter-heading">
       <p className="eyebrow">
@@ -30,318 +25,191 @@ function Chapter({
     </div>
   );
 }
+
 function MotionSection({
-  number,
   items,
   heading,
   intro,
   label,
 }: {
-  number: string;
   items: ReelItem[];
   heading: { en: ReactNode; ru: ReactNode };
-  intro: { en: string; ru: string };
-  label: { en: string; ru: string };
+  intro: Bilingual;
+  label: Bilingual;
 }) {
   return (
-    <section className="motion-section">
+    <section className="motion-section" id="motion">
       <div className="motion-intro">
-        <Chapter number={number} en="IN MOTION" ru="В ДВИЖЕНИИ">
+        <Chapter number="04" en="IN MOTION" ru="В ДВИЖЕНИИ">
           <T {...heading} />
         </Chapter>
-        <p>
-          <T {...intro} />
-        </p>
+        <p><T {...intro} /></p>
       </div>
       <CaseReel items={items} label={label} />
     </section>
   );
 }
+
 function StudyLabel() {
   return (
     <p className="study-label">
       <span className="status-dot" />
-      <T
-        en="INTERACTION STUDY — TRY IT"
-        ru="ИНТЕРАКТИВНЫЙ ФРАГМЕНТ — ПОПРОБУЙТЕ"
-      />
+      <T en="TRY IT HERE" ru="ПОПРОБУЙТЕ САМИ" />
       <span><InkMark symbol="↘" /></span>
     </p>
+  );
+}
+
+function HangulLesson() {
+  return (
+    <section id="hangul">
+      <div className="motion-intro">
+        <Chapter number="01" en="THE FIRST LESSON" ru="ПЕРВЫЙ УРОК">
+          <T
+            en={<>A person.<br /><em>Then the sun.</em></>}
+            ru={<>Человек.<br /><em>А потом солнце.</em></>}
+          />
+        </Chapter>
+        <p>
+          <T
+            en="How do you teach stroke order without a paragraph of instructions? The little guide draws a person standing upright and a sun to their right. Trace those two marks and you’ve written ㅏ, the vowel ‘a’."
+            ru="Как объяснить порядок штрихов без длинной инструкции? Маленький проводник рисует человека, а справа от него — солнце. Обведите две черты, и получится ㅏ, корейская гласная «а»."
+          />
+        </p>
+      </div>
+      <div className="primer-plate folio-print">
+        <div className="primer-detail">
+          <Image
+            src="/projects/plates/lesson-paper.webp"
+            width={2400}
+            height={1200}
+            sizes="(max-width: 760px) 140vw, 100vw"
+            alt="Two strokes on a ruled notebook page, with a sun marking the starting point"
+          />
+          <Image className="primer-down" src="/projects/plates/down.webp" width={260} height={780} alt="" />
+          <Image className="primer-across" src="/projects/plates/across.webp" width={360} height={200} alt="" />
+        </div>
+        <div className="primer-proof">
+          <ScreenViewer screen={{
+            src: "/projects/plates/trace.webp", width: 1206, height: 2622,
+            caption: { en: "Lesson 1 — the next pencil stroke", ru: "Урок 1 — следующий штрих" },
+          }} />
+          <ScreenViewer screen={{
+            src: "/projects/plates/lesson.webp", width: 1206, height: 2622,
+            caption: { en: "Lesson 7 — a summary to keep", ru: "Урок 7 — конспект на память" },
+          }} />
+          <p className="hand"><T en="from a stroke to a page" ru="от штриха до страницы" /></p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StoryScreens() {
+  return (
+    <figure className="story-night folio-print">
+      <figcaption className="story-library">
+        <div className="story-prints">
+          <Image
+            src="/projects/orot/cover-1.webp" width={900} height={1592}
+            sizes="(max-width: 760px) 22vw, 190px"
+            alt="종착역 — Terminal Station"
+          />
+          <Image
+            src="/projects/orot/cover-2.webp" width={900} height={1592}
+            sizes="(max-width: 760px) 22vw, 190px"
+            alt="창문 — The Window"
+          />
+        </div>
+        <div>
+          <p className="hand"><T en="after dark in Seoul" ru="ночью в Сеуле" /></p>
+          <p>
+            <T
+              en="The light in a window, a sign on an empty platform. The covers set the time of day. I kept the page dark so the night wouldn’t end when the book opened."
+              ru="Свет в окне, вывеска на пустой платформе. Обложки задают время суток. Я оставил страницу тёмной, чтобы с первой строчкой в городе не наступало утро."
+            />
+          </p>
+        </div>
+      </figcaption>
+      <Device island>
+        <ScreenViewer screen={{
+          src: "/projects/orot/reading-hd.webp", width: 900, height: 1955,
+          caption: { en: "Reading a story in OROT", ru: "Чтение истории в OROT" },
+        }} />
+      </Device>
+      <Device island>
+        <ScreenViewer screen={{
+          src: "/projects/orot/grammar-hd.webp", width: 900, height: 1955,
+          caption: { en: "A sentence broken down by colour", ru: "Цветовой разбор предложения" },
+        }} />
+      </Device>
+    </figure>
   );
 }
 
 export function OrotStudy() {
   return (
     <>
-      <section className="case-premise">
-        <span className="premise-index">01—03</span>
-        <h2>
-          <T
-            en={
-              <>
-                The moment you stop
-                <br />
-                translating and start <em>reading.</em>
-              </>
-            }
-            ru={
-              <>
-                Момент, когда перестаёшь
-                <br />
-                переводить и начинаешь <em>читать.</em>
-              </>
-            }
-          />
-        </h2>
-        <div className="premise-aside">
-          <span className="hand">읽다 / to read</span>
-          <p>
-            <T
-              en="The interface has one job: keep the reader inside the story."
-              ru="У интерфейса одна задача: сохранить читателя внутри истории."
-            />
-          </p>
-        </div>
-      </section>
-      <section className="story-wall">
-        <div className="story-wall-type">
-          <span>01</span>
-          <h3>
-            <T
-              en={
-                <>
-                  A world.
-                  <br />
-                  Not a worksheet.
-                </>
-              }
-              ru={
-                <>
-                  Целый мир.
-                  <br />
-                  Не упражнение.
-                </>
-              }
-            />
-          </h3>
-          <p>
-            <T
-              en="Story covers establish mood before the first sentence. The dark reading surface carries that atmosphere into the text."
-              ru="Обложки задают настроение до первой строки. Тёмная поверхность чтения сохраняет эту атмосферу внутри текста."
-            />
-          </p>
-        </div>
-        <div className="story-wall-books">
-          <figure>
-            <Image
-              src="/projects/orot/cover-1.webp"
-              width={900}
-              height={1592}
-              alt="Terminal Station story artwork"
-            />
-            <figcaption>01 / TERMINAL STATION</figcaption>
-          </figure>
-          <figure>
-            <Image
-              src="/projects/orot/cover-2.webp"
-              width={900}
-              height={1592}
-              alt="OROT original story artwork"
-            />
-            <figcaption>02 / ANOTHER WORLD</figcaption>
-          </figure>
-        </div>
-        <span className="story-wall-note hand">
-          <T en="a way into the language" ru="вход в новый язык" /> <InkMark symbol="↗" />
-        </span>
-      </section>
-      <section className="decision-section">
+      <HangulLesson />
+      <section className="decision-section" id="reading">
         <div className="decision-copy">
-          <Chapter
-            number="02"
-            en="UNDERSTANDING, IN CONTEXT"
-            ru="ПОНИМАНИЕ В КОНТЕКСТЕ"
-          >
+          <Chapter number="02" en="READING IN KOREAN" ru="ЧТЕНИЕ НА КОРЕЙСКОМ">
             <T
-              en={
-                <>
-                  An unfamiliar word.
-                  <br />
-                  <em>A familiar gesture.</em>
-                </>
-              }
-              ru={
-                <>
-                  Незнакомое слово.
-                  <br />
-                  <em>Знакомый жест.</em>
-                </>
-              }
+              en={<>How much help<br /><em>does a line need?</em></>}
+              ru={<>Сколько подсказок<br /><em>нужно строке?</em></>}
             />
           </Chapter>
           <p>
             <T
-              en="A dictionary can explain a word. Keeping that explanation beside the sentence preserves why the word matters. A tap brings the meaning into focus without turning reading into a detour."
-              ru="Словарь объясняет слово. Объяснение рядом с предложением сохраняет его смысл в контексте. Одно нажатие даёт значение, не превращая чтение в цепочку переходов."
+              en="A translation under every sentence gives away the answer. A separate dictionary makes you lose your place. In OROT the reader chooses how much to uncover: tap a word for its meaning or open the whole line to see how the endings fit."
+              ru="Если под каждой строкой сразу показать перевод, взгляд уйдёт к нему. А пока ищешь слово в словаре, теряешь место в книге. В OROT можно коснуться одного слова или открыть всю фразу и посмотреть, как работают окончания."
             />
           </p>
           <div className="decision-callout">
             <span>↳</span>
             <p>
               <T
-                en="Progressive disclosure: the text stays quiet until the reader asks for help."
-                ru="Постепенное раскрытие: текст остаётся спокойным, пока читатель не попросит помощи."
+                en="Try tapping each of the three words. The explanation changes, but the line stays exactly where you left it."
+                ru="Нажмите по очереди на три слова. Пояснение меняется, а строка остаётся на месте."
               />
             </p>
           </div>
-          <div className="decision-tags">
-            <span>Interaction design</span>
-            <span>Reading flow</span>
-          </div>
         </div>
-        <div>
-          <StudyLabel />
-          <KoreanStudy />
-        </div>
+        <div><StudyLabel /><KoreanStudy /></div>
       </section>
-      <section className="orot-screen-spread">
-        <div className="spread-side">
-          <span className="eyebrow">READ → UNDERSTAND → KEEP</span>
-          <h3 className="hand hand-mixed">
-            <T
-              en={
-                <>
-                  One sentence.
-                  <br />
-                  Three layers.
-                </>
-              }
-              ru={
-                <>
-                  Одно предложение.
-                  <br />
-                  Три уровня.
-                </>
-              }
-            />
-          </h3>
-          <svg viewBox="0 0 120 100" fill="none" aria-hidden="true">
-            <path
-              d="M5 10c75-9 109 12 80 70m0 0-3-24m3 24 23-11"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-        <div className="orot-closeup">
-          <Device island>
-            <ScreenViewer
-              screen={{
-                src: "/projects/orot/reading-hd.webp",
-                width: 900,
-                height: 1955,
-                caption: {
-                  en: "The uninterrupted reading experience",
-                  ru: "Непрерывное чтение",
-                },
-              }}
-            />
-          </Device>
-        </div>
-        <div className="orot-closeup grammar">
-          <Device island>
-            <ScreenViewer
-              screen={{
-                src: "/projects/orot/grammar-hd.webp",
-                width: 900,
-                height: 1955,
-                caption: {
-                  en: "Grammar and meaning alongside the sentence",
-                  ru: "Грамматика и смысл рядом с предложением",
-                },
-              }}
-            />
-          </Device>
-        </div>
-        <p className="spread-footnote">
-          <T
-            en="Actual iPhone screens / Reading and sentence breakdown"
-            ru="Оригинальные экраны iPhone / Чтение и разбор предложения"
-          />
-        </p>
-      </section>
-      <section className="reward-story">
+      <StoryScreens />
+      <section className="reward-story" id="lightstick">
         <div className="reward-copy">
-          <Chapter
-            number="03"
-            en="A MEMORY OF THE JOURNEY"
-            ru="ПАМЯТЬ О ПРОЙДЕННОМ"
-          >
+          <Chapter number="03" en="THE LAST PAGE" ru="ПОСЛЕДНЯЯ СТРАНИЦА">
             <T
-              en={
-                <>
-                  Make progress
-                  <br />
-                  <em>feel like something.</em>
-                </>
-              }
-              ru={
-                <>
-                  Дать прогрессу
-                  <br />
-                  <em>ощутимую форму.</em>
-                </>
-              }
+              en={<>A light to<br /><em>take home.</em></>}
+              ru={<>Взять с собой<br /><em>немного света.</em></>}
             />
           </Chapter>
           <p>
             <T
-              en="A completed story becomes a collectible lightstick. A small object gives an abstract milestone a shape, a material and a place in a collection."
-              ru="Прочитанная история превращается в коллекционный лайтстик. Маленький предмет даёт абстрактному достижению форму, материал и место в коллекции."
+              en="Finish your first story and a lightstick appears. It arrives unlit. Press the switch on the handle and a crescent rises inside the glass. That last gesture belongs to the reader."
+              ru="За первую прочитанную историю вы получаете лайтстик. Сначала он не горит. Нажмите кнопку на ручке, и под стеклом поднимется месяц. Последний жест в этой истории остаётся за читателем."
             />
           </p>
-          <span className="hand">
-            <T
-              en="you don’t just finish it. you keep it."
-              ru="не просто закончить. сохранить."
-            />
-          </span>
+          <a className="hand" href="#motion"><T en="watch it light up ↘" ru="как загорается месяц ↘" /></a>
         </div>
         <div className="reward-object">
           <span className="reward-ring ring-a" />
           <span className="reward-ring ring-b" />
-          <Image
-            src="/projects/orot/lightstick.webp"
-            width={600}
-            height={900}
-            alt="OROT collectible lightstick"
-          />
-          <span className="reward-label">OROT / STORY ARTEFACT 01</span>
+          <Image src="/projects/orot/lightstick.webp" width={700} height={1052} sizes="320px" alt="OROT collectible crescent lightstick" />
+          <span className="reward-label">01 / <T en="FIRST LIGHT" ru="ПЕРВЫЙ СВЕТ" /></span>
         </div>
       </section>
       <MotionSection
-        number="04"
         items={orotMotion}
         heading={{
-          en: (
-            <>
-              Details you can
-              <br />
-              <em>feel in your hand.</em>
-            </>
-          ),
-          ru: (
-            <>
-              Детали, которые
-              <br />
-              <em>чувствуешь рукой.</em>
-            </>
-          ),
+          en: <>Six moments<br /><em>in the reader.</em></>,
+          ru: <>Шесть моментов<br /><em>за чтением.</em></>,
         }}
         intro={{
-          en: "Recorded in the shipping app, not mocked up. The motion isn’t decoration: each moment tells the reader what just happened and keeps them in the story.",
-          ru: "Записано в живом приложении, а не нарисовано. Движение здесь не украшение: каждый момент объясняет, что произошло, и оставляет читателя в истории.",
+          en: "Choose a recording from the app. Follow the voice as it picks out words, turn a sheet in the notebook or switch on the lightstick in the last clip.",
+          ru: "Выберите запись из приложения. Проследите за подсветкой слов в такт голосу, перелистните тетрадь или включите лайтстик в последнем ролике.",
         }}
         label={{ en: "OROT / IN THE APP", ru: "OROT / В ПРИЛОЖЕНИИ" }}
       />
@@ -349,495 +217,268 @@ export function OrotStudy() {
     </>
   );
 }
+
+function ReadingProof() {
+  return (
+    <div className="reading-proof">
+      <blockquote>
+        <T
+          en={<>“These sublime and magnificent scenes afforded me the greatest <mark>consolation</mark> that I was capable of receiving.”</>}
+          ru={<>«Эти величественные, прекрасные картины давали мне самое большое <mark>утешение</mark>, какое я мог тогда получить».</>}
+        />
+      </blockquote>
+      <cite><T en="Mary Shelley · Frankenstein, X" ru="Мэри Шелли · «Франкенштейн», X" /></cite>
+      <fieldset>
+        <legend><T en="Try a paper tone" ru="Выберите оттенок бумаги" /></legend>
+        {[
+          { tone: "ivory", en: "Ivory", ru: "Слоновая кость" },
+          { tone: "sand", en: "Sand", ru: "Песок" },
+          { tone: "sage", en: "Sage", ru: "Шалфей" },
+          { tone: "night", en: "Night", ru: "Ночь" },
+        ].map(({ tone, en, ru }) => (
+          <label key={tone}>
+            <input type="radio" name="paper-tone" value={tone} defaultChecked={tone === "ivory"} />
+            <T en={en} ru={ru} />
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  );
+}
+
 export function DipleStudy() {
   return (
     <>
-      <section className="diple-editorial-statement">
-        <p className="eyebrow">AN INTERFACE THAT KNOWS WHEN TO BE QUIET</p>
-        <h2>
-          <T
-            en={
-              <>
-                A reading room.
-                <br />
-                <em>Not a feed.</em>
-              </>
-            }
-            ru={
-              <>
-                Читальная комната.
-                <br />
-                <em>Не лента.</em>
-              </>
-            }
-          />
-        </h2>
-        <div>
-          <span className="editorial-star"><InkMark symbol="✳" /></span>
-          <p>
+      <section id="page">
+        <div className="motion-intro">
+          <Chapter number="01" en="THE READER" ru="ЧТЕНИЕ">
             <T
-              en="The page gets the attention. Everything else earns its place."
-              ru="Внимание достаётся странице. Всё остальное должно заслужить своё место."
-            />
-          </p>
-        </div>
-        <span className="editorial-folio">d. / 001</span>
-      </section>
-      <section className="book-spread">
-        <div className="book-spread-left">
-          <p className="eyebrow">
-            01 / <T en="THE READING SURFACE" ru="ПОВЕРХНОСТЬ ЧТЕНИЯ" />
-          </p>
-          <div className="type-specimen">
-            <span>Aa</span>
-            <span className="specimen-baseline" />
-            <span className="specimen-capline" />
-          </div>
-          <h3>
-            <T
-              en="A page with room to breathe."
-              ru="Страница, которой есть чем дышать."
-            />
-          </h3>
-          <p>
-            <T
-              en="Type size, margins, line spacing and paper tone are part of the reading experience. The interface lets the reader make those decisions."
-              ru="Размер шрифта, поля, интерлиньяж и оттенок бумаги — часть опыта чтения. Интерфейс отдаёт эти решения читателю."
-            />
-          </p>
-          <div className="paper-tones" aria-label="Reading paper tones">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <span className="hand">
-            <T
-              en="the details you feel before you notice."
-              ru="детали, которые чувствуешь раньше, чем замечаешь."
-            />
-          </span>
-        </div>
-        <div className="book-spread-right">
-          <div className="book-phone">
-            <ScreenViewer
-              screen={{
-                src: "/projects/diple/reader.webp",
-                width: 880,
-                height: 1912,
-                caption: {
-                  en: "Typography and reading in diple",
-                  ru: "Типографика и чтение в diple",
-                },
-              }}
-            />
-          </div>
-          <span className="book-margin-note hand">
-            <T
-              en={
-                <>
-                  the page
-                  <br />
-                  comes first.
-                </>
-              }
-              ru={
-                <>
-                  на первом месте —<br />
-                  страница.
-                </>
-              }
-            />
-          </span>
-          <span className="book-folio">02</span>
-        </div>
-      </section>
-      <section className="decision-section">
-        <div className="decision-copy">
-          <Chapter
-            number="02"
-            en="FROM READING TO THINKING"
-            ru="ОТ ЧТЕНИЯ К МЫСЛИ"
-          >
-            <T
-              en={
-                <>
-                  The margin is
-                  <br />
-                  <em>part of the story.</em>
-                </>
-              }
-              ru={
-                <>
-                  На полях
-                  <br />
-                  <em>продолжается история.</em>
-                </>
-              }
+              en={<>A line from<br /><em>Frankenstein.</em></>}
+              ru={<>Строка из<br /><em>«Франкенштейна».</em></>}
             />
           </Chapter>
           <p>
             <T
-              en="A highlight should be the beginning of a thought. Notes sit beside the passages that prompted them; longer ideas can grow into their own pages."
-              ru="Выделение должно быть началом мысли. Заметки живут рядом с породившими их отрывками, а длинные идеи могут вырасти в отдельные страницы."
+              en="Follow one line from the moment you mark it to the essay it becomes. First, the page itself. Readers can set type, spacing, margins and paper tone. The highlight has to stay legible in daylight and in bed."
+              ru="Проследим путь одной строки от выделения в книге до черновика эссе. Начнём со страницы. Читатель выбирает шрифт, интервал, поля и оттенок бумаги. Выделение должно хорошо читаться и на солнце, и перед сном."
+            />
+          </p>
+        </div>
+        <div className="reader-spread folio-print">
+          <ReadingProof />
+          <div className="reader-proof-screen">
+            <Device>
+              <ScreenViewer screen={{
+                src: "/projects/diple/reader.webp", width: 880, height: 1912,
+                caption: { en: "Chapter X, with a passage marked", ru: "Глава X с выделенной цитатой" },
+              }} />
+            </Device>
+          </div>
+        </div>
+      </section>
+      <section className="decision-section" id="margin">
+        <div className="decision-copy">
+          <Chapter number="02" en="THE MARGIN" ru="НА ПОЛЯХ">
+            <T
+              en={<>Consolation,<br /><em>not terror.</em></>}
+              ru={<>Утешение,<br /><em>а не ужас.</em></>}
+            />
+          </Chapter>
+          <p>
+            <T
+              en="The mountains console Victor. Would Edmund Burke, who linked the sublime to terror, have expected that? A reader needs somewhere to put this question before the next sentence pushes it out of mind."
+              ru="Горы утешают Виктора. Ожидал бы этого Эдмунд Бёрк, который связывал возвышенное с ужасом? Хочется записать вопрос, пока следующая фраза не вытеснила его из головы."
             />
           </p>
           <div className="decision-callout">
             <span>↳</span>
             <p>
               <T
-                en="One continuous flow: read → mark → reflect → return."
-                ru="Один непрерывный путь: прочитать → отметить → осмыслить → вернуться."
+                en="A small mark opens the margin. The book stays in view, and handwriting sets the reader’s voice apart from the author’s."
+                ru="Маленький знак открывает поле. Текст книги остаётся на виду, а рукописный шрифт отличает голос читателя от голоса автора."
               />
             </p>
           </div>
-          <div className="decision-tags">
-            <span>Information architecture</span>
-            <span>Interaction design</span>
-          </div>
         </div>
-        {/* The real thing rather than a mock-up: a thought written beside
-            its line, opened from the margin, the next one a swipe away. */}
-        <figure className="margin-film">
+        <figure className="margin-diptych">
           <Device>
             <LoopVideo
               src="/projects/diple/motion/living-margin.mp4"
               poster="/projects/diple/motion/living-margin.webp"
               width={600}
               height={1304}
-              label="Notes in the margin, by hand"
+              label="Opening the margin / Заметка на полях"
             />
           </Device>
-          <figcaption className="hand">
-            <T
-              en={
-                <>
-                  <InkMark symbol="↙" /> in the margin,
-                  <br />
-                  by hand
-                </>
-              }
-              ru={
-                <>
-                  <InkMark symbol="↙" /> на полях,
-                  <br />
-                  от руки
-                </>
-              }
-            />
-          </figcaption>
+          <Device>
+            <ScreenViewer screen={{
+              src: "/projects/diple/margin.webp", width: 880, height: 1912,
+              caption: { en: "A thought beside chapter X", ru: "Пометка к главе X" },
+            }} />
+          </Device>
         </figure>
       </section>
-      <section className="desktop-editorial">
-        <div className="desktop-editorial-title">
-          <Chapter
-            number="03"
-            en="ONE PRODUCT. TWO SCALES."
-            ru="ОДИН ПРОДУКТ. ДВА МАСШТАБА."
-          >
+      <section id="desk" className="writing-desk folio-print">
+        <div className="motion-intro">
+          <Chapter number="03" en="WRITING ON MAC" ru="РАБОТА НА MAC">
             <T
-              en={
-                <>
-                  A pocket library.
-                  <br />
-                  <em>A room on your Mac.</em>
-                </>
-              }
-              ru={
-                <>
-                  Библиотека в кармане.
-                  <br />
-                  <em>Читальный зал на Mac.</em>
-                </>
-              }
+              en={<>A note becomes<br /><em>an essay.</em></>}
+              ru={<>Из пометки<br /><em>в эссе.</em></>}
             />
           </Chapter>
           <p>
             <T
-              en="The same library has different needs on different screens. On Mac, a persistent sidebar, book grid and detail panel can share the space."
-              ru="У одной библиотеки разные потребности на разных экранах. На Mac боковая панель, сетка книг и подробности могут занимать одно пространство."
+              en="A longer argument needs a desk. On Mac the same three columns hold the library and the notebook. Switch to Notes to see the beginning of a draft, with Shelley’s passage close at hand."
+              ru="Для развёрнутого ответа нужен письменный стол. На Mac библиотека и блокнот делят одну сетку из трёх колонок. Откройте «Заметки»: там уже складывается план эссе, а под ним — та самая цитата Шелли."
             />
           </p>
         </div>
-        <div className="mac-showcase">
-          <div className="desktop-toolbar">
-            <span>● ● ●</span>
-            <span>diple. / macOS</span>
-            <span><InkMark symbol="↗" /></span>
-          </div>
-          <ScreenViewer
-            screen={{
-              src: "/projects/diple/mac-library.webp",
-              width: 2400,
-              height: 1500,
-              caption: {
-                en: "diple library, designed for Mac",
-                ru: "Библиотека diple, спроектированная для Mac",
-              },
-            }}
-          />
-        </div>
-        <div className="desktop-annotations">
-          <span>
-            01 <T en="Navigate" ru="Навигация" />
-          </span>
-          <span>
-            02 <T en="Explore" ru="Библиотека" />
-          </span>
-          <span>
-            03 <T en="Continue" ru="Продолжить чтение" />
-          </span>
-        </div>
+        <DipleDesk />
       </section>
       <MotionSection
-        number="04"
         items={dipleMotion}
         heading={{
-          en: (
-            <>
-              Quiet motion,
-              <br />
-              <em>always with a reason.</em>
-            </>
-          ),
-          ru: (
-            <>
-              Тихое движение,
-              <br />
-              <em>всегда с причиной.</em>
-            </>
-          ),
+          en: <>The pace<br /><em>of a page.</em></>,
+          ru: <>В ритме<br /><em>страницы.</em></>,
         }}
         intro={{
-          en: "Recorded in the shipping app. The motion stays quiet: it shows where things went, then gets out of the way of the page.",
-          ru: "Записано в живом приложении. Движение остаётся тихим: показывает, куда что делось, и уступает место странице.",
+          en: "The ink spreads slowly enough to follow the selection. The tab bar folds away as soon as the text starts moving. Compare the timing in these six recordings from the app.",
+          ru: "Чернила растекаются вслед за выделением. Панель вкладок сворачивается, едва текст приходит в движение. Сравните темп в шести записях из приложения.",
         }}
         label={{ en: "DIPLE. / IN THE APP", ru: "DIPLE. / В ПРИЛОЖЕНИИ" }}
       />
     </>
   );
 }
+
+function FlowerProofs() {
+  return (
+    <section id="ink" className="flower-proofs folio-print">
+      <div className="motion-intro">
+        <Chapter number="01" en="THE APP ICON" ru="ИКОНКА ПРИЛОЖЕНИЯ">
+          <T
+            en={<>A little<br /><em>forget-me-not.</em></>}
+            ru={<>Почему<br /><em>незабудка?</em></>}
+          />
+        </Chapter>
+        <p>
+          <T
+            en="I wanted a reminder you could draw in the corner of a notebook. The icon uses the same drawing engine as the marks inside inkept. Here it is, one pass at a time."
+            ru="Хотелось напоминание, которое можно нарисовать в уголке тетради. Иконку рисует тот же движок, что и пометки внутри inkept. Вот как она собирается слой за слоем."
+          />
+        </p>
+      </div>
+      <div className="flower-passes">
+        {[
+          { file: "pen", en: "Ink outline", ru: "Контур тушью", size: 800 },
+          { file: "wash", en: "Colour wash", ru: "Заливка", size: 800 },
+          { file: "flower", en: "Pencil hatching", ru: "Штриховка", size: 1024 },
+        ].map(({ file, en, ru, size }, index) => (
+          <figure key={file}>
+            <Image
+              src={`/projects/plates/${file}.webp`}
+              width={size} height={size} alt="" sizes="(max-width: 760px) 26vw, 260px"
+            />
+            <figcaption><span>0{index + 1}</span> <T en={en} ru={ru} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function InkeptStudy() {
   return (
     <>
-      <section className="inkept-manifesto">
-        <Flower size={140} />
-        <p className="eyebrow">A NOTEBOOK, RECONSIDERED</p>
-        <h2 className="hand hand-mixed">
-          <T
-            en={
-              <>
-                Serious tools.
-                <br />
-                <span>A less serious face.</span>
-              </>
-            }
-            ru={
-              <>
-                Серьёзный инструмент.
-                <br />
-                <span>Живой характер.</span>
-              </>
-            }
-          />
-        </h2>
-        <p>
-          <T
-            en="A graph, formulas, spaced repetition. Enough structure to think deeply. Enough warmth to want to open it again."
-            ru="Граф, формулы, интервальные повторения. Достаточно структуры, чтобы думать глубоко. Достаточно тепла, чтобы захотеть открыть снова."
-          />
-        </p>
-        <Scribble />
-      </section>
-      <section className="craft-board">
-        <div className="craft-board-heading">
-          <p className="eyebrow">
-            01 / <T en="THE VISUAL LANGUAGE" ru="ВИЗУАЛЬНЫЙ ЯЗЫК" />
-          </p>
-          <span className="hand">
+      <FlowerProofs />
+      <section className="workspace-editorial" id="workspace">
+        <div className="motion-intro">
+          <Chapter number="02" en="THE WORKSPACE" ru="РАБОЧЕЕ ПРОСТРАНСТВО">
             <T
-              en="a few things that make it inkept ↘︎"
-              ru="то, из чего складывается inkept ↘︎"
-            />
-          </span>
-        </div>
-        <div className="craft-pieces">
-          <div className="craft-piece craft-ink">
-            <span className="craft-label">01 / INK</span>
-            <span className="hand">
-              a thought
-              <br />
-              worth keeping.
-            </span>
-            <svg viewBox="0 0 200 30" aria-hidden="true">
-              <path
-                d="M8 15Q80 5 190 17M22 24Q110 14 175 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
-            <p>
-              <T en="A hand-drawn rhythm" ru="Рукописный ритм" />
-            </p>
-          </div>
-          <div className="craft-piece craft-flower">
-            <span className="craft-label">02 / CHARACTER</span>
-            <Flower size={220} />
-            <p className="hand">
-              <T en="forget-me-not." ru="незабудка." />
-            </p>
-          </div>
-          <div className="craft-piece craft-paper">
-            <span className="craft-label">03 / MATERIAL</span>
-            <div className="paper-sample sample-one" />
-            <div className="paper-sample sample-two" />
-            <div className="paper-sample sample-three" />
-            <p>
-              <T
-                en="Paper. Graphite. Red pencil."
-                ru="Бумага. Графит. Красный карандаш."
-              />
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="workspace-editorial">
-        <div className="workspace-editorial-heading">
-          <Chapter
-            number="02"
-            en="GIVE IDEAS MORE THAN ONE SHAPE"
-            ru="ДАТЬ МЫСЛЯМ БОЛЬШЕ ОДНОЙ ФОРМЫ"
-          >
-            <T
-              en={
-                <>
-                  A page. A board.
-                  <br />
-                  <em>A whole constellation.</em>
-                </>
-              }
-              ru={
-                <>
-                  Страница. Доска.
-                  <br />
-                  <em>Целое созвездие.</em>
-                </>
-              }
+              en={<>One folder.<br /><em>Three ways in.</em></>}
+              ru={<>Одна папка.<br /><em>Три ракурса.</em></>}
             />
           </Chapter>
           <p>
             <T
-              en="A note is linear. Thinking isn’t always. Different views let you see an idea in detail, beside its neighbours, or as part of a bigger pattern."
-              ru="Заметка линейна. Мышление — не всегда. Разные представления позволяют увидеть идею подробно, рядом с соседними или как часть большой картины."
+              en="The board puts a biology sketch beside the definitions it belongs with. The graph follows links between subjects. Open a note to work through one equation. The files stay in the folder you chose."
+              ru="На доске рисунок клетки соседствует с определениями из биологии. На графе видны связи между предметами. В отдельной заметке можно сосредоточиться на уравнении. Файлы остаются в выбранной папке."
             />
           </p>
         </div>
         <InkeptViews />
       </section>
-      <section className="decision-section">
-        <div className="decision-copy">
-          <Chapter
-            number="03"
-            en="TURN KNOWLEDGE INTO A HABIT"
-            ru="ПРЕВРАТИТЬ ЗНАНИЕ В ПРИВЫЧКУ"
-          >
+      <section className="wave-plate folio-print" id="typst">
+        <div>
+          <Chapter number="03" en="TYPST FIGURES" ru="ИЛЛЮСТРАЦИИ В TYPST">
             <T
-              en={
-                <>
-                  Writing it down
-                  <br />
-                  <em>is only the beginning.</em>
-                </>
-              }
-              ru={
-                <>
-                  Записать —<br />
-                  <em>только начало.</em>
-                </>
-              }
+              en={<>In the same<br /><em>hand.</em></>}
+              ru={<>Одним<br /><em>почерком.</em></>}
             />
           </Chapter>
           <p>
             <T
-              en="Any useful passage can become a flashcard. The interaction is deliberately simple: one question, one reveal, one moment of recall. FSRS handles when it returns."
-              ru="Любой полезный отрывок может стать карточкой. Взаимодействие простое: один вопрос, одно раскрытие, один момент воспоминания. За время повторения отвечает FSRS."
+              en="How do you fit precise diagrams into a handwritten notebook? Keep the geometry exact and borrow the ink and colours of the page. A Typst template draws the wave right inside the note, on the device."
+              ru="Как вписать точный чертёж в рукописный конспект? Сохранить геометрию, а цвета и толщину линий взять со страницы. Шаблон Typst строит волну прямо в заметке, на устройстве."
             />
           </p>
-          <div className="decision-callout">
-            <span>↳</span>
-            <p>
-              <T
-                en="The complex part stays underneath. The person just turns the card."
-                ru="Сложная часть остаётся под поверхностью. Человек просто переворачивает карточку."
-              />
-            </p>
-          </div>
-          <div className="decision-tags">
-            <span>Learning experience</span>
-            <span>Native interaction</span>
-          </div>
-        </div>
-        <div>
-          <StudyLabel />
-          <MemoryStudy />
-        </div>
-      </section>
-      <section className="inkept-closing-spread">
-        <div>
-          <Asterisk />
-          <h3 className="hand">
-            <T
-              en={
-                <>
-                  A little messy.
-                  <br />
-                  Entirely yours.
-                </>
-              }
-              ru={
-                <>
-                  Немного живого
-                  <br />
-                  беспорядка. Твоего.
-                </>
-              }
+          <figure>
+            <LoopVideo
+              src="/projects/plates/field.mp4" poster="/projects/plates/field.webp"
+              width={1480} height={720} label="Wave study / Движение волны"
             />
-          </h3>
+            <figcaption>
+              <T en="Template 08 · animated for this study" ru="Шаблон 08 · анимация для кейса" />
+            </figcaption>
+          </figure>
+        </div>
+        <ScreenViewer screen={{
+          src: "/projects/inkept/iphone-5-typst-detail.webp", width: 745, height: 1600,
+          caption: { en: "Two figures in a physics note", ru: "Два графика в конспекте по физике" },
+        }} />
+      </section>
+      <section className="decision-section" id="recall">
+        <div className="decision-copy">
+          <Chapter number="04" en="SPACED REPETITION" ru="ИНТЕРВАЛЬНЫЕ ПОВТОРЕНИЯ">
+            <T
+              en={<>When should<br /><em>a note return?</em></>}
+              ru={<>Когда вернуться<br /><em>к записи?</em></>}
+            />
+          </Chapter>
           <p>
             <T
-              en="Plain files. Your folder. No account or tracking. A personal tool should leave you in control."
-              ru="Обычные файлы. Ваша папка. Без аккаунта и трекинга. Личный инструмент оставляет контроль у вас."
+              en="A definition in your notes can become a flashcard. Try to recall the answer before you turn it over. In the app, you then rate how hard it was to remember. FSRS uses that rating to schedule the next review."
+              ru="Определение из конспекта можно превратить в карточку. Вспомните ответ и только потом переверните её. В приложении вы оцениваете, легко ли дался ответ. По этой оценке алгоритм FSRS выбирает дату следующего повторения."
             />
           </p>
         </div>
-        <div className="inkept-closing-phone">
-          <ScreenViewer
-            screen={{
-              src: "/projects/inkept/iphone-5-typst-detail.webp",
-              width: 745,
-              height: 1600,
-              caption: {
-                en: "Diagrams inside an inkept note",
-                ru: "Диаграммы внутри заметки inkept",
-              },
-            }}
-          />
+        <div><StudyLabel /><MemoryStudy /></div>
+      </section>
+      <section id="night" className="ink-night folio-print">
+        <div>
+          <Chapter number="05" en="DARK APPEARANCE" ru="ТЁМНАЯ ТЕМА">
+            <T
+              en={<>The same map<br /><em>after dark.</em></>}
+              ru={<>Знакомая карта<br /><em>после заката.</em></>}
+            />
+          </Chapter>
+          <p>
+            <T
+              en="Blue for physics, red for algebra. Subjects keep their colours as you move from a note to the graph, even when the paper goes dark. Follow the links as the dots settle into place."
+              ru="Синий для физики, красный для алгебры. Цвета предметов сохраняются и при переходе из заметки на граф, и в тёмной теме. Проследите, как точки собираются в группы."
+            />
+          </p>
         </div>
-        <div className="inkept-closing-phone closing-dark">
-          <ScreenViewer
-            screen={{
-              src: "/projects/inkept/iphone-6-dark-detail.webp",
-              width: 745,
-              height: 1600,
-              caption: {
-                en: "inkept in dark appearance",
-                ru: "Тёмная тема inkept",
-              },
-            }}
+        <Device>
+          <LoopVideo
+            src="/projects/plates/graph.mp4" poster="/projects/plates/graph.webp"
+            width={720} height={1564} label="Linked notes / Связи заметок"
           />
-        </div>
+        </Device>
+        <ScreenViewer screen={{
+          src: "/projects/inkept/iphone-6-dark-detail.webp", width: 745, height: 1600,
+          caption: { en: "A note in dark appearance", ru: "Заметка в тёмной теме" },
+        }} />
       </section>
     </>
   );

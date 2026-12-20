@@ -42,8 +42,8 @@
   --paper: #fbf8f1;
   --ink: #2b2622;
   --text: #4b453e;
-  --muted: #7a746b;
-  --pencil: #77726a;
+  --muted: #6a645c;
+  --pencil: #655f57;
   --line: #2b26221f;
   --blue: #52709f;
   --pink: #d99aab;
@@ -74,10 +74,9 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   background-image:
+    linear-gradient(#f8f4eb55, #f8f4eb55),
     url("/sketchbook/specks.webp"), url("/sketchbook/paper.webp");
-  background-size:
-    520px 520px,
-    320px 320px;
+  background-size: auto, 560px 560px, 320px 320px;
   font-family: var(--font-sans);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
@@ -207,7 +206,7 @@ html[data-lang="ru"] .lang-ru {
   gap: 2px;
 }
 .main-nav a {
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -455,13 +454,12 @@ html[data-lang="ru"] .lang-ru {
   transform: rotate(45deg);
 }
 .project-number {
-  position: absolute;
-  left: 17px;
-  bottom: 23px;
-  color: #ddd6c8;
-  font-size: 10px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.45em;
+  font: 500 12px var(--font-sans);
   letter-spacing: 0.06em;
-  mix-blend-mode: difference;
+  color: var(--pencil);
 }
 .project-card-info {
   display: flex;
@@ -490,198 +488,9 @@ html[data-lang="ru"] .lang-ru {
   color: #c8c9c2;
 }
 .project-art {
-  height: 320px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-}
-/* OROT's own material is paper and ink, so its print is hanji-coloured. */
-.art-orot {
-  background: #eee6d6 url("/sketchbook/paper.webp") 0 0 / 320px;
-  background-blend-mode: multiply;
-  color: #2e2924;
-}
-.art-korean {
-  position: absolute;
-  left: 18px;
-  top: 15px;
-  font-family: chemical, sans-serif;
-  font-size: 65px;
-  color: #2e2924;
-  transform: rotate(-7deg);
-}
-.art-margin {
-  position: absolute;
-  font-size: 5px;
-  letter-spacing: 0.17em;
-  top: 25px;
-  right: 18px;
-  writing-mode: vertical-rl;
-  color: #7a746b;
-}
-.orot-cover {
-  position: absolute;
-  width: 36%;
-  height: auto;
-  left: 6%;
-  bottom: 38px;
-  transform: rotate(-13deg);
-  box-shadow: 0 14px 26px #3a2a1a66;
-}
-.orot-phone {
-  position: absolute;
-  width: 35.7%;
-  max-height: none;
-  right: 13%;
-  top: 42px;
-  transform: rotate(9deg);
-  filter: drop-shadow(0 14px 14px #3a2a1a66);
-}
-.art-hand {
-  font-family: chemical, sans-serif;
-  position: absolute;
-  font-size: 17px;
-}
-.orot-hand {
-  left: 7%;
-  bottom: 17px;
-  color: #52709f;
-  transform: rotate(-7deg);
-}
-.art-diple {
-  background: #c7d1d8;
-  color: #252b34;
-}
-.art-diple-title {
-  position: absolute;
-  top: 12px;
-  left: 22px;
-  font: italic 78px var(--font-serif);
-  letter-spacing: -0.1em;
-  color: #40566c;
-}
-.art-diple-title > span {
-  font-family: chemical, sans-serif;
-  font-size: 25px;
-  letter-spacing: 0;
-  margin-left: 18px;
-  display: inline-block;
-  transform: rotate(15deg);
-}
-.diple-window {
-  width: 76%;
-  position: absolute;
-  left: 8%;
-  top: 118px;
-  border-radius: 6px;
-  overflow: hidden;
-  transform: rotate(-9deg);
-  box-shadow: 0 20px 28px #12263555;
-  outline: 1px solid #ffffff44;
-  background: #121215;
-}
-.diple-window > img {
-  display: block;
-  width: 100%;
-}
-.window-bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 16px;
-  padding: 0 8px;
-  background: #252629;
-  color: #abaeb0;
-}
-.window-bar i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #717576;
-}
-.window-bar > span {
-  font-size: 4px;
-  margin-left: auto;
-}
-.diple-phone {
-  width: 25%;
-  position: absolute;
-  right: 6%;
-  top: 93px;
-  transform: rotate(8deg);
-  border: 3px solid #c1c4c6;
-  border-radius: 17px;
-  overflow: hidden;
-  box-shadow: 0 12px 20px #12263544;
-  background: #eee8da;
-}
-.diple-phone > img {
-  display: block;
-  width: 100%;
-}
-.diple-hand {
-  bottom: 19px;
-  left: 20px;
-  font-size: 16px;
-  transform: rotate(-5deg);
-  color: #40566c;
-}
-.art-inkept {
-  background: #e7e1d1;
-  color: #49493d;
-}
-.notebook-lines {
-  position: absolute;
-  inset: 0;
-  opacity: 0.45;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 23px,
-    #93958f33 23px,
-    #93958f33 24px
-  );
-}
-.inkept-hand {
-  top: 23px;
-  left: 25px;
-  font-size: 26px;
-  line-height: 1.1;
-  transform: rotate(-5deg);
-}
-.inkept-screen {
-  position: absolute;
-  top: 136px;
-  left: 7%;
-  width: 91%;
-  border-radius: 3px;
-  transform: rotate(-7deg);
-  box-shadow: 0 15px 25px #47412e36;
-  overflow: hidden;
-  background: #f4f0e6;
-}
-.inkept-screen img {
-  display: block;
-  width: 100%;
-}
-.inkept-art-flower {
-  width: 95px;
-  height: auto;
-  position: absolute;
-  top: 8px;
-  right: 13px;
-  transform: rotate(13deg);
-  filter: drop-shadow(0 5px 4px #52532b22);
-}
-.pencil-loop {
-  position: absolute;
-  top: 88px;
-  left: 20px;
-  width: 142px;
-  height: 16px;
-  border-bottom: 2px solid #a25847;
-  border-radius: 50%;
-  transform: rotate(-4deg);
 }
 .round-link {
   width: 60px;
@@ -772,90 +581,6 @@ html[data-lang="ru"] .lang-ru {
   gap: 45px 28px;
   padding-bottom: 100px;
 }
-.project-card-large:first-child {
-  grid-column: 1/-1;
-}
-.project-card-large .project-art {
-  height: 470px;
-}
-.project-card-large:first-child .project-art {
-  height: 565px;
-}
-.project-card-large .project-card-info h3 {
-  font-size: 32px;
-}
-.project-card-large .project-card-info p {
-  font-size: 12px;
-}
-.project-card-description {
-  max-width: 500px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-top: -4px;
-}
-.project-card-large:first-child .art-korean {
-  left: 10%;
-  top: 4%;
-  font-size: 230px;
-}
-.project-card-large:first-child .orot-cover {
-  width: 22%;
-  left: 22%;
-  bottom: -100px;
-}
-.project-card-large:first-child .orot-phone {
-  width: 21.2%;
-  right: 20%;
-  top: 57px;
-  transform: rotate(12deg);
-}
-.project-card-large:first-child .art-margin {
-  right: 5%;
-  top: 55px;
-  font-size: 9px;
-}
-.project-card-large:first-child .orot-hand {
-  font-size: 33px;
-  left: 7%;
-  bottom: 95px;
-  transform: rotate(-10deg);
-}
-.project-card-large .art-diple-title {
-  font-size: 125px;
-  top: 20px;
-  left: 30px;
-}
-.project-card-large .diple-window {
-  top: 185px;
-}
-.project-card-large .diple-phone {
-  top: 130px;
-  border-radius: 25px;
-}
-.project-card-large .diple-hand {
-  font-size: 24px;
-  left: 30px;
-  bottom: 25px;
-}
-.project-card-large .inkept-hand {
-  font-size: 42px;
-  left: 35px;
-  top: 35px;
-}
-.project-card-large .inkept-art-flower {
-  width: 150px;
-  right: 25px;
-  top: 18px;
-}
-.project-card-large .inkept-screen {
-  top: 203px;
-}
-.project-card-large .pencil-loop {
-  left: 35px;
-  top: 145px;
-  width: 210px;
-}
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -892,79 +617,6 @@ html[data-lang="ru"] .lang-ru {
   letter-spacing: -0.025em;
   color: var(--muted);
   margin-bottom: 27px;
-}
-.art-hero {
-  height: 650px;
-  border-radius: 12px;
-}
-.art-hero .art-korean {
-  font-size: 250px;
-  left: 7%;
-  top: 35px;
-}
-.art-hero .orot-cover {
-  width: 25%;
-  left: 19%;
-  bottom: -100px;
-}
-.art-hero .orot-phone {
-  width: 25.3%;
-  right: 17%;
-  top: 60px;
-}
-.art-hero .art-margin {
-  font-size: 8px;
-  right: 4%;
-  top: 40px;
-}
-.art-hero .orot-hand {
-  font-size: 32px;
-  left: 6%;
-  bottom: 75px;
-}
-.art-hero .art-diple-title {
-  font-size: 180px;
-  left: 7%;
-  top: 30px;
-}
-.art-hero .diple-window {
-  width: 70%;
-  top: 190px;
-  left: 8%;
-  transform: rotate(-6deg);
-}
-.art-hero .diple-phone {
-  width: 19%;
-  right: 8%;
-  top: 100px;
-  border-width: 6px;
-  border-radius: 35px;
-}
-.art-hero .diple-hand {
-  font-size: 32px;
-  left: 7%;
-  bottom: 35px;
-  z-index: 2;
-}
-.art-hero .inkept-hand {
-  font-size: 60px;
-  left: 7%;
-  top: 40px;
-}
-.art-hero .inkept-screen {
-  width: 73%;
-  left: 12%;
-  top: 240px;
-}
-.art-hero .inkept-art-flower {
-  width: 230px;
-  right: 9%;
-  top: 23px;
-}
-.art-hero .pencil-loop {
-  top: 191px;
-  left: 7%;
-  width: 300px;
 }
 .case-overview {
   display: grid;
@@ -1121,48 +773,8 @@ html[data-lang="ru"] .lang-ru {
   .hero-paper .hand {
     font-size: 22px;
   }
-  .project-art {
-    height: 280px;
-  }
-  .art-korean {
-    font-size: 51px;
-  }
-  .orot-phone {
-    width: 41.9%;
-    right: 9%;
-  }
-  .orot-cover {
-    width: 39%;
-    left: 4%;
-  }
-  .art-hand {
-    font-size: 14px;
-  }
-  .diple-window {
-    top: 116px;
-  }
-  .diple-phone {
-    top: 98px;
-  }
-  .inkept-hand {
-    font-size: 22px;
-    left: 18px;
-  }
-  .inkept-art-flower {
-    width: 74px;
-  }
-  .inkept-screen {
-    top: 135px;
-  }
-  .pencil-loop {
-    top: 77px;
-    width: 120px;
-  }
   .contact-details {
     gap: 60px;
-  }
-  .art-hero {
-    height: 540px;
   }
 }
 @media (max-width: 760px) {
@@ -1281,9 +893,6 @@ html[data-lang="ru"] .lang-ru {
     grid-template-columns: 1fr;
     gap: 22px;
   }
-  .project-art {
-    height: 350px;
-  }
   .project-card-info {
     padding: 19px 2px 12px;
   }
@@ -1295,57 +904,6 @@ html[data-lang="ru"] .lang-ru {
   }
   .platform {
     font-size: 10px;
-  }
-  .art-korean {
-    font-size: 80px;
-    left: 22px;
-    top: 16px;
-  }
-  .orot-phone {
-    width: 35.7%;
-    right: 15%;
-    top: 40px;
-  }
-  .orot-cover {
-    width: 34%;
-    left: 10%;
-    bottom: 38px;
-  }
-  .orot-hand {
-    font-size: 19px;
-    left: 8%;
-  }
-  .art-diple-title {
-    font-size: 100px;
-    left: 25px;
-  }
-  .diple-window {
-    top: 134px;
-  }
-  .diple-phone {
-    top: 92px;
-  }
-  .diple-hand {
-    font-size: 20px;
-    bottom: 20px;
-  }
-  .inkept-hand {
-    font-size: 33px;
-    left: 27px;
-    top: 25px;
-  }
-  .inkept-screen {
-    top: 166px;
-  }
-  .inkept-art-flower {
-    width: 110px;
-    right: 25px;
-    top: 10px;
-  }
-  .pencil-loop {
-    top: 107px;
-    width: 183px;
-    left: 22px;
   }
   .round-link {
     width: 43px;
@@ -1410,69 +968,6 @@ html[data-lang="ru"] .lang-ru {
     gap: 35px;
     padding-bottom: 50px;
   }
-  .project-card-large:first-child {
-    grid-column: auto;
-  }
-  .project-card-large .project-art,
-  .project-card-large:first-child .project-art {
-    height: 380px;
-  }
-  .project-card-large:first-child .art-korean {
-    font-size: 95px;
-    left: 7%;
-  }
-  .project-card-large:first-child .orot-phone {
-    width: 38.8%;
-    right: 11%;
-    top: 50px;
-  }
-  .project-card-large:first-child .orot-cover {
-    width: 37%;
-    left: 7%;
-    bottom: 56px;
-  }
-  .project-card-large:first-child .orot-hand {
-    font-size: 19px;
-    left: 9%;
-    bottom: 27px;
-  }
-  .project-card-large .art-diple-title {
-    font-size: 105px;
-  }
-  .project-card-large .diple-window {
-    top: 150px;
-  }
-  .project-card-large .diple-phone {
-    top: 95px;
-  }
-  .project-card-large .diple-hand {
-    font-size: 20px;
-    left: 24px;
-  }
-  .project-card-large .inkept-hand {
-    font-size: 32px;
-    left: 25px;
-    top: 25px;
-  }
-  .project-card-large .inkept-art-flower {
-    width: 110px;
-    right: 18px;
-  }
-  .project-card-large .inkept-screen {
-    top: 167px;
-  }
-  .project-card-large .pencil-loop {
-    top: 109px;
-    left: 24px;
-    width: 170px;
-  }
-  .project-card-description {
-    font-size: 13px;
-    margin-top: 0;
-  }
-  .project-card-large .project-card-info h3 {
-    font-size: 30px;
-  }
   .contacts-page {
     padding: 40px 0 20px;
   }
@@ -1527,76 +1022,6 @@ html[data-lang="ru"] .lang-ru {
     font-size: 17px;
     line-height: 1.5;
   }
-  .art-hero {
-    height: 380px;
-    border-radius: 8px;
-  }
-  .art-hero .art-korean {
-    font-size: 90px;
-    left: 5%;
-    top: 15px;
-  }
-  .art-hero .orot-cover {
-    width: 37%;
-    left: 7%;
-    bottom: 50px;
-  }
-  .art-hero .orot-phone {
-    width: 40.9%;
-    right: 9%;
-    top: 37px;
-  }
-  .art-hero .orot-hand {
-    font-size: 18px;
-    bottom: 22px;
-    left: 7%;
-  }
-  .art-hero .art-margin {
-    font-size: 5px;
-    top: 20px;
-    right: 4%;
-  }
-  .art-hero .art-diple-title {
-    font-size: 100px;
-    left: 7%;
-    top: 20px;
-  }
-  .art-hero .diple-window {
-    width: 81%;
-    top: 140px;
-    left: 5%;
-  }
-  .art-hero .diple-phone {
-    width: 28%;
-    right: 6%;
-    top: 90px;
-    border-width: 3px;
-    border-radius: 20px;
-  }
-  .art-hero .diple-hand {
-    font-size: 20px;
-    bottom: 30px;
-  }
-  .art-hero .inkept-hand {
-    font-size: 34px;
-    left: 7%;
-    top: 25px;
-  }
-  .art-hero .inkept-screen {
-    width: 90%;
-    left: 6%;
-    top: 172px;
-  }
-  .art-hero .inkept-art-flower {
-    width: 105px;
-    right: 5%;
-    top: 17px;
-  }
-  .art-hero .pencil-loop {
-    top: 113px;
-    left: 7%;
-    width: 166px;
-  }
   .case-overview {
     grid-template-columns: 1fr;
     gap: 25px;
@@ -1635,16 +1060,6 @@ html[data-lang="ru"] .lang-ru {
   }
   .section-heading h2 {
     font-size: 24px;
-  }
-  .project-art {
-    height: 310px;
-  }
-  .inkept-art-flower {
-    width: 86px;
-    right: 17px;
-  }
-  .inkept-hand {
-    font-size: 27px;
   }
   .contact-heading h1 {
     font-size: 34px;
@@ -2459,12 +1874,6 @@ html[data-lang="ru"] .lang-ru {
     "calt" 1,
     "ss01" 1,
     "ss02" 1;
-}
-.hero-paper .hand {
-  font-feature-settings:
-    "calt" 1,
-    "ss01" 1,
-    "ss03" 1;
 }
 
 /* The navigation floats independently of the page header. */

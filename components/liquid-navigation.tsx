@@ -284,7 +284,7 @@ export function LiquidNavigation({
             }}
           >
             <T en={item.en} ru={item.ru} />
-            {index === 1 && <sup>04</sup>}
+            {index === 1 && <sup>05</sup>}
           </Link>
         ))}
       </div>

@@ -5,7 +5,7 @@ import { T } from "@/components/text";
 import { Arrow, Scribble, InkMark } from "@/components/marks";
 import { Flower } from "@/components/project-art";
 import { ProjectCard } from "@/components/project-card";
-import { projects } from "@/lib/projects";
+import { works } from "@/lib/projects";
 import { Services } from "@/components/services";
 import { Beyond } from "@/components/beyond";
 import { Sketchbook } from "@/components/sketchbook";
@@ -54,10 +54,10 @@ export default function Home() {
                 }
                 ru={
                   <>
-                    Продумываю, как ощущается.
-                    <br />Делаю, чтобы{" "}
+                    Рисую интерфейсы.
+                    <br />Пишу{" "}
                     <span className="hero-feeling">
-                      работало.
+                      код.
                       <Scribble />
                     </span>
                   </>
@@ -66,8 +66,8 @@ export default function Home() {
             </h1>
             <p className="hero-description">
               <T
-                en="UI/UX design and native iOS development, in one pair of hands. From the first idea to the app you can actually use."
-                ru="UI/UX-дизайн и нативная iOS-разработка в одних руках. От первой идеи до приложения, которым можно пользоваться."
+                en="I design and build native apps for iPhone, iPad and Mac. Three of my own are on the App Store."
+                ru="Создаю приложения для iPhone, iPad и Mac — от первого наброска до релиза. Три моих приложения уже в App Store."
               />
             </p>
             <div className="hero-actions">
@@ -123,15 +123,14 @@ export default function Home() {
                 <T
                   en={
                     <>
-                      a little craft.
-                      <br />a lot of care.
+                      sketch it.
+                      <br />ship it.
                     </>
                   }
                   ru={
                     <>
-                      немного ремесла.
-                      <br />
-                      много внимания.
+                      из блокнота
+                      <br />в App Store
                     </>
                   }
                 />
@@ -147,8 +146,8 @@ export default function Home() {
             <strong>3</strong>
             <span>
               <T
-                en="apps of my own, live on the App Store"
-                ru="собственных приложения уже в App Store"
+                en="apps: OROT, diple. and inkept"
+                ru="приложения: OROT, diple. и inkept"
               />
             </span>
           </div>
@@ -180,7 +179,7 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">
-              <T en="SELECTED WORK / 01—03" ru="ИЗБРАННОЕ / 01—03" />
+              <T en="SELECTED WORK / 01—05" ru="ИЗБРАННОЕ / 01—05" />
             </p>
             <h2>
               <T
@@ -195,7 +194,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="selected-grid">
-          {projects.map((project) => (
+          {works.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>

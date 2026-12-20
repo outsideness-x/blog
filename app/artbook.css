@@ -69,9 +69,13 @@
   color: var(--pink-ink);
 }
 .language-button {
-  color: #a39d93;
+  font-size: 12px;
+  color: var(--pencil);
 }
 .language-button .active {
+  text-decoration: underline;
+  text-decoration-color: var(--pink-ink);
+  text-underline-offset: 4px;
   color: var(--ink);
 }
 .header-cta {
@@ -107,11 +111,9 @@
 }
 .artbook .hero-copy h1 {
   color: var(--ink);
-  font-size: clamp(28px, 9.3cqw, 68px);
-  line-height: 1.16;
-}
-.artbook .hero-copy h1 > .lang-ru {
-  font-size: 0.66em;
+  font-size: clamp(32px, 11.6cqw, 80px);
+  letter-spacing: -0.06em;
+  line-height: 1.09;
 }
 .artbook .hero-feeling {
   color: var(--blue);
@@ -122,6 +124,10 @@
 }
 .artbook .hero-description {
   color: var(--text);
+  font-size: clamp(15px, 3cqw, 19px);
+  line-height: 1.6;
+  max-width: 41ch;
+  text-wrap: pretty;
 }
 .artbook .button-light {
   color: var(--ink);
@@ -148,6 +154,14 @@
   justify-self: center;
   width: min(100%, 600px);
   aspect-ratio: 620 / 640;
+}
+.hero-sketch::before {
+  content: "";
+  position: absolute;
+  inset: 9% 5% 7% 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #b3c9e552, #becde422 53%, transparent 71%);
+  mix-blend-mode: multiply;
 }
 .hero-sketch-art {
   position: absolute;
@@ -208,7 +222,7 @@
   position: absolute;
   z-index: 2;
   font-family: chemical, sans-serif;
-  font-size: max(12px, 2.75cqw);
+  font-size: max(12px, 3.1cqw);
   line-height: 1.2;
   white-space: nowrap;
   color: var(--pencil);
@@ -224,11 +238,11 @@
   transform: rotate(-3deg);
 }
 .artbook .hero-paper {
-  right: -3%;
+  right: 0;
   bottom: 9%;
-  width: 33cqw;
+  width: 34cqw;
   min-height: 0;
-  padding: 6.2cqw 4.6cqw 4.2cqw;
+  padding: 5.2cqw 3.2cqw 4.2cqw;
   color: var(--ink);
   background: #fbf8f1 url("/sketchbook/paper.webp") 40px 0 / 320px;
   border-radius: 2px 3px 2px 4px;
@@ -380,8 +394,22 @@
   color: var(--ink);
 }
 .artbook .project-card-info p {
-  margin-top: 6px;
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.4;
   color: var(--pencil);
+}
+.artbook .print-chemical {
+  --r: -0.7deg;
+  --tape: var(--tape-butter);
+}
+.artbook .print-corium {
+  --r: 0.8deg;
+  --tape: var(--tape-pink);
+}
+.artbook .print-corium::before {
+  transform: rotate(5deg);
+  left: 61%;
 }
 .artbook .platform {
   margin-top: 0;
@@ -441,21 +469,6 @@
   border-radius: 1px;
 }
 /* the typeface sample sits on an index card: ruled lines, a pink margin */
-.artbook .beyond-type .beyond-visual {
-  background:
-    linear-gradient(90deg, #0000 30px, #e3a3b2 30px 31.5px, #0000 31.5px),
-    repeating-linear-gradient(#0000 0 27px, #b9cbe2 27px 28px) 0 18px,
-    #fdfbf6;
-}
-.artbook .beyond-type-sample {
-  color: var(--ink);
-}
-.artbook .beyond-type-ru {
-  color: var(--blue);
-}
-.artbook .beyond-type-ko {
-  color: var(--pink-ink);
-}
 .artbook .beyond-mascot .beyond-visual {
   background: #f3eee2;
 }

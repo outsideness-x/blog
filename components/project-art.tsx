@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { InkMark } from "./marks";
-import { T } from "./text";
 import { Device } from "./reel";
 export function Flower({
   className = "",
@@ -20,114 +19,57 @@ export function Flower({
     />
   );
 }
-export function ProjectArt({
-  slug,
-  hero = false,
-}: {
-  slug: string;
-  hero?: boolean;
-}) {
+export function ProjectArt({ slug }: { slug: string }) {
   return (
-    <div
-      className={`project-art art-${slug} ${hero ? "art-hero" : ""}`}
-      aria-hidden="true"
-    >
+    <div className={`project-art art-${slug}`} aria-hidden="true">
       {slug === "orot" && (
         <>
-          <span className="art-korean">오롯</span>
-          <span className="art-margin">STORIES THAT STAY WITH YOU</span>
           <Image
-            className="orot-cover"
-            src="/projects/orot/cover-1.webp"
+            src="/projects/orot/street.webp"
             alt=""
-            width={420}
-            height={743}
-            sizes="(max-width: 760px) 36vw, 320px"
+            fill
+            sizes="(max-width: 1440px) 94vw, 1300px"
+            className="print-street"
           />
-          <Device className="orot-phone" island>
-            <Image
-              className="device-shot"
-              src="/projects/orot/reading-hd.webp"
-              alt=""
-              fill
-              sizes="(max-width: 760px) 45vw, 320px"
-              priority={hero}
-            />
+          <div className="print-title">
+            <span lang="ko" className="hand">오롯</span>
+            OROT
+          </div>
+          <Device className="print-reader" island>
+            <Image src="/projects/orot/reading-hd.webp" alt="" fill sizes="(max-width: 760px) 30vw, 320px" />
           </Device>
-          <span className="art-hand orot-hand">
-            <T en="one more chapter…" ru="ещё одну главу…" />
-          </span>
+          <Device className="print-welcome" island>
+            <Image src="/projects/orot/welcome.webp" alt="" fill sizes="(max-width: 760px) 30vw, 320px" />
+          </Device>
         </>
       )}
       {slug === "diple" && (
         <>
-          <span className="art-diple-title">
-            Aa<span><InkMark symbol="↗" /></span>
-          </span>
-          <div className="diple-window">
-            <div className="window-bar">
-              <i />
-              <i />
-              <i />
-              <span>diple.</span>
-            </div>
-            <Image
-              src="/projects/diple/mac-library.webp"
-              alt=""
-              width={1200}
-              height={750}
-              sizes="(max-width: 760px) 80vw, 640px"
-              priority={hero}
-            />
+          <div className="print-imprint">
+            <InkMark symbol="✳" />
+            <span>diple.</span>
+            <i>Read &amp; reflect</i>
           </div>
-          <div className="diple-phone">
-            <Image
-              src="/projects/diple/reader.webp"
-              alt=""
-              width={400}
-              height={870}
-              sizes="(max-width: 760px) 26vw, 220px"
-            />
-          </div>
-          <span className="art-hand diple-hand">
-            <T en="a little room to think." ru="место для мыслей." />
-          </span>
+          <Device className="print-margin">
+            <Image src="/projects/diple/margin.webp" alt="" fill sizes="(max-width: 760px) 45vw, 340px" />
+          </Device>
         </>
       )}
-      {slug === "inkept" && (
-        <>
-          <div className="notebook-lines" />
-          <span className="art-hand inkept-hand">
-            <T
-              en={
-                <>
-                  write it down.
-                  <br />
-                  let it grow.
-                </>
-              }
-              ru={
-                <>
-                  запиши.
-                  <br />
-                  дай мысли вырасти.
-                </>
-              }
-            />
-          </span>
-          <div className="inkept-screen">
-            <Image
-              src="/projects/inkept/mac-4-board-detail.webp"
-              alt=""
-              width={1600}
-              height={994}
-              sizes="(max-width: 760px) 92vw, 760px"
-              priority={hero}
-            />
-          </div>
-          <Flower className="inkept-art-flower" size={240} />
-          <span className="pencil-loop" />
-        </>
+      {slug === "chemical" && (
+        <div className="print-proof hand">
+          <span>chemical</span>
+          <span>Aa</span><span lang="ru">Яя</span><span lang="ko">한</span>
+          <span>love notes</span>
+        </div>
+      )}
+      {(slug === "inkept" || slug === "corium") && (
+        <Image
+          src={slug === "inkept" ? "/projects/inkept/studio.webp" : "/projects/corium/cover.webp"}
+          className="print-photo"
+          alt=""
+          fill
+          sizes="(max-width: 760px) 92vw, (max-width: 1320px) 60vw, 850px"
+        />
       )}
     </div>
   );

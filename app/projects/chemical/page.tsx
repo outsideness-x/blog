@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { T } from "@/components/text";
 import { Arrow } from "@/components/marks";
 import { Flower } from "@/components/project-art";
@@ -315,6 +316,37 @@ export default function Chemical() {
             </p>
           </div>
         </section>
+        <figure className="type-post">
+          <div className="type-post-desk">
+            <div className="type-post-front">
+              <span className="hand" lang="en">forget-me-not</span>
+              <Image
+                src="/sketchbook/forget-me-not.webp"
+                width={1120}
+                height={1560}
+                sizes="(max-width: 1440px) 36vw, 510px"
+                alt=""
+              />
+              <span className="hand" lang="ru">незабудка</span>
+            </div>
+            <div className="type-post-back">
+              <span className="type-post-stamp hand" lang="ko">한</span>
+              <span className="hand" lang="ko">안녕하세요!</span>
+              <span className="hand" lang="ru">привет из Сеула!</span>
+              <span className="hand hand-hearts" lang="en">with love,</span>
+              <span className="hand hand-mixed" lang="en">Alex</span>
+            </div>
+          </div>
+          <figcaption>
+            <span className="eyebrow">
+              03 / <T en="POSTCARD STUDY" ru="ЭСКИЗ ОТКРЫТКИ" />
+            </span>
+            <T
+              en="I wanted a change of alphabet to feel like the same person turning the card over. The rounded stroke ends carry across all three scripts."
+              ru="Мне хотелось, чтобы при смене алфавита узнавалась та же рука. Посмотрите на скруглённые концы штрихов в хангыле, кириллице и латинице."
+            />
+          </figcaption>
+        </figure>
         <section className="case-try">
           <div>
             <p className="eyebrow">
@@ -343,16 +375,16 @@ export default function Chemical() {
             </a>
           </div>
         </section>
-        <Link href="/projects/orot" className="next-project next-orot">
+        <Link href="/projects/corium" className="next-project next-corium">
           <div>
             <p className="eyebrow">
-              <T en="NEXT PROJECT" ru="СЛЕДУЮЩИЙ ПРОЕКТ" /> / 01
+              <T en="NEXT PROJECT" ru="СЛЕДУЮЩИЙ ПРОЕКТ" /> / 05
             </p>
-            <h2>OROT</h2>
+            <h2>CORIUM</h2>
             <p>
               <T
-                en="A language begins with a story."
-                ru="Язык начинается с истории."
+                en="A studio website in the form of a magazine."
+                ru="Сайт студии в формате журнала."
               />
             </p>
           </div>

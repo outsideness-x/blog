@@ -9,6 +9,7 @@ const routes = new Map([
   ["/projects/inkept", "inkept"],
   ["/contacts", "something good."],
   ["/projects/chemical", "chemical"],
+  ["/projects/corium", "CORIUM"],
   ["/playground", "Small things, moving."],
 ]);
 for (const [route, expected] of routes) {

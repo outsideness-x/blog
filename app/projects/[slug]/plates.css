@@ -1,0 +1,868 @@
+/* The app studies share a print size and margins, not a cover template. */
+.folio {
+  --gutter: clamp(24px, 5vw, 78px);
+  --chapter-space: clamp(72px, 8vw, 128px);
+  --print-edge: clamp(5px, .7vw, 11px);
+  --print-shadow: 0 0 0 var(--print-edge) #fcfaf5, 0 2px 3px var(--print-edge) #3a2a1a1c,
+    0 28px 36px -24px #3a2a1a80;
+}
+.folio-cover .cover-scene,
+.folio-print {
+  box-shadow: var(--print-shadow);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+}
+.folio-cover .cover-scene {
+  aspect-ratio: 1.94;
+  height: auto;
+  container-type: inline-size;
+}
+.folio-cover .cover-topline,
+.folio-cover .cover-bottomline {
+  color: #61594f;
+}
+.folio-cover .cover-bottomline a:hover,
+.folio-end a:hover,
+.folio-index a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.folio-title {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  transform: translateY(-50%);
+  width: 52%;
+  pointer-events: none;
+}
+.folio-title h1 {
+  position: relative;
+  inset: auto;
+  font-size: 15.7cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+.folio-rubric {
+  font-size: clamp(10px, .83cqw, 14px);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  margin-bottom: 1.3cqw;
+}
+.folio-line {
+  font: 400 2.45cqw/1.26 var(--font-serif);
+  letter-spacing: -.04em;
+  margin-top: 1.9cqw;
+}
+.folio-cover .folio-phone {
+  position: absolute;
+  z-index: 1;
+  width: 20.25%;
+  top: 50%;
+  left: 63.5%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* OROT — the page is the only light in the foreground. */
+.case-orot .folio-cover .cover-scene {
+  background: #130f0a;
+  color: #fff7e7;
+}
+.folio-cover .folio-crossing,
+.folio-cover .folio-crossing > video {
+  height: 100%;
+  object-fit: cover;
+}
+.folio-crossing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0805ad, #0b080582 38%, transparent 76%);
+}
+.folio-crossing .loop-video-state {
+  opacity: 1;
+  right: 2%;
+  bottom: 4%;
+  background: #130d0970;
+  border-color: #fff7e780;
+  color: #fff7e7;
+}
+.folio-crossing:focus-visible .loop-video-state {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+.case-orot .folio-title h1 {
+  font-weight: 580;
+  margin-left: -.055em;
+}
+.case-orot .folio-title h1 span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  padding: .14em .08em;
+  margin: 0 0 .45em .54em;
+  border-radius: .13em;
+  font: 500 .166em/1.12 chemical, sans-serif;
+  letter-spacing: .04em;
+  vertical-align: middle;
+  background: #a94830;
+  box-shadow: inset 0 0 0 2px #a94830, inset 0 0 0 3px #ffd5b5;
+  transform: rotate(5deg);
+}
+.case-orot .folio-phone {
+  box-shadow: 0 34px 60px #000b, 0 4px 8px #0008, 0 0 0 1px #ffffff5c;
+}
+
+/* diple — the glacier, the highlighted passage and the note all belong to chapter X. */
+.case-diple .folio-cover .cover-scene {
+  background: #f9f0d7 url('/sketchbook/paper.webp') center / 340px;
+  background-blend-mode: multiply;
+  color: #242d35;
+}
+.folio-engraving {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+.case-diple .folio-cover .cover-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 39%, #6a4b2417 47%, #6046273b 49.85%,
+    #5936105c 50%, #fff8da85 50.2%, #5d442719 50.8%, transparent 56%);
+  pointer-events: none;
+}
+.case-diple .folio-title {
+  text-align: center;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  transform: none;
+  padding-top: 3.6cqw;
+}
+.case-diple .folio-title h1 {
+  font: 460 14.8cqw/.95 var(--font-serif);
+  letter-spacing: -.095em;
+}
+.case-diple .folio-line {
+  position: absolute;
+  bottom: 3.5cqw;
+  width: 100%;
+  font-size: 1.72cqw;
+  font-style: italic;
+  letter-spacing: -.025em;
+  color: #fff6db;
+  text-shadow: 0 1px 5px #112330;
+}
+.folio-ribbon {
+  position: absolute;
+  right: 7%;
+  top: 0;
+  width: 3%;
+  height: 24%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  background: repeating-linear-gradient(90deg, #541b1724 0 1px, transparent 1px 3px),
+    linear-gradient(#823320, #b0462e 25%, #c25034 70%, #9d3324);
+}
+.case-diple .folio-phone {
+  left: 64%;
+  transform: translateY(-50%) rotate(5deg);
+}
+
+/* inkept — a torn leaf over the enlarged pencil drawing. */
+.case-inkept .folio-cover .cover-scene {
+  background: #abcce0;
+}
+.folio-petal {
+  position: absolute;
+  top: 0;
+  right: -20%;
+  height: 100%;
+  max-width: none;
+  width: auto;
+}
+.folio-leaf {
+  position: absolute;
+  inset: 0 43% 0 0;
+  background:
+    linear-gradient(90deg, transparent 9%, #d6837370 9% calc(9% + 1px), transparent 0),
+    repeating-linear-gradient(transparent 0 calc(3.1cqw - 1px), #8aa8c44f calc(3.1cqw - 1px) 3.1cqw),
+    url('/sketchbook/paper.webp') center / 350px, #f8f2e3;
+  background-blend-mode: multiply;
+  clip-path: polygon(0 0, 96% 0, 95% 6%, 95.6% 9%, 95% 11%, 96% 17%, 95.5% 23%, 96.6% 28%, 96% 30%,
+    97% 34%, 97.4% 41%, 96.4% 45%, 97.8% 52%, 97% 58%, 98% 64%, 97.6% 65%, 98.7% 68%, 98.1% 73%,
+    99.1% 79%, 98.5% 83%, 99% 86%, 98.5% 89%, 100% 100%, 0 100%);
+}
+.folio-botanical {
+  position: absolute;
+  width: 12%;
+  left: 41%;
+  top: 2%;
+  transform: rotate(18deg);
+  mix-blend-mode: multiply;
+}
+.case-inkept .folio-title {
+  left: 9%;
+  width: 43%;
+}
+.case-inkept .folio-title h1 {
+  font: 400 13.35cqw/1.1 chemical, sans-serif;
+  letter-spacing: -.045em;
+  transform: rotate(-4deg);
+  width: fit-content;
+  color: #2c4d72;
+}
+.case-inkept .folio-title h1 svg {
+  position: absolute;
+  width: 95%;
+  bottom: -.09em;
+  left: 3%;
+  color: #b74b3a;
+}
+.case-inkept .folio-line {
+  margin-top: 3.8cqw;
+  font: 400 2.15cqw/1.3 var(--font-sans);
+}
+.case-inkept .folio-phone {
+  left: 64%;
+  border-radius: 14.4% / 6.7%;
+  transform: translateY(-50%) rotate(7deg);
+  box-shadow: 0 1px 1px #261d1790, 0 2cqw 3cqw #35261955;
+}
+
+/* A table of contents between the colophon and the first spread. */
+.folio .case-facts {
+  padding: clamp(22px, 2.4vw, 38px) 0;
+}
+.folio .case-facts dd {
+  font-size: 13px;
+}
+.folio .case-overview {
+  padding: clamp(40px, 5.2vw, 84px) 0;
+  gap: var(--gutter);
+  align-items: end;
+}
+.folio .case-overview > p {
+  padding: 0;
+  color: var(--text);
+  line-height: 1.75;
+}
+.folio .case-overview > *,
+.folio-print > *,
+.folio-notes > * {
+  min-width: 0;
+}
+.folio-index,
+.folio-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 20px;
+  padding: 8px 0;
+  border-block: 1px dashed #77726a80;
+  margin-bottom: var(--chapter-space);
+  flex-wrap: wrap;
+}
+.folio-index a,
+.folio-end a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.folio-index a > span:first-child {
+  color: var(--blue);
+  font: 22px/1 chemical, sans-serif;
+}
+.folio .chapter-heading h2 {
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.11;
+  margin-top: .38em;
+}
+.folio .chapter-heading em {
+  letter-spacing: -.025em;
+}
+.case-diple .chapter-heading h2,
+.case-diple .case-overview h2,
+.case-diple .chapter-heading em {
+  font-family: var(--font-serif);
+  letter-spacing: -.055em;
+  line-height: 1.2;
+}
+.case-diple .chapter-heading em {
+  font-size: 1em;
+  font-style: italic;
+  color: #994533;
+}
+.folio .motion-intro,
+.folio .decision-section {
+  column-gap: var(--gutter);
+}
+.folio .motion-intro > p,
+.folio .decision-copy > p,
+.folio .reward-copy > p,
+.wave-plate .chapter-heading + p,
+.ink-night .chapter-heading + p {
+  max-width: 54ch;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.76;
+  text-wrap: pretty;
+}
+.folio .decision-callout p {
+  font-size: 14px;
+}
+.folio .decision-section,
+.folio .workspace-editorial,
+.folio-notes {
+  margin: var(--chapter-space) 0;
+}
+
+/* The strokes use the native 2400 × 1200 coordinates of the lesson plate. */
+.primer-plate {
+  background: #f3eddd;
+}
+.primer-detail {
+  position: relative;
+  width: 100%;
+  left: -20%;
+}
+.primer-detail > img:first-child {
+  display: block;
+  width: 100%;
+}
+.primer-down,
+.primer-across {
+  position: absolute;
+}
+.primer-down {
+  left: 41.6667%;
+  top: 15%;
+  width: 10.8333%;
+}
+.primer-across {
+  left: 45%;
+  top: 36.6667%;
+  width: 15%;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .primer-plate {
+      view-timeline-name: --lesson;
+    }
+    .primer-down,
+    .primer-across {
+      animation: primer-vertical linear both;
+      animation-timeline: --lesson;
+      animation-range: entry 18% entry 45%;
+    }
+    .primer-across {
+      animation-name: primer-horizontal;
+      animation-range: entry 46% entry 68%;
+    }
+    @keyframes primer-vertical {
+      from { clip-path: inset(0 0 100% 0); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes primer-horizontal {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
+  }
+}
+.primer-proof {
+  position: absolute;
+  inset: 0 0 0 48%;
+  background: #c8c0dc url('/sketchbook/paper.webp') center / 360px;
+  background-blend-mode: multiply;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3%;
+  gap: 7%;
+  isolation: isolate;
+}
+.primer-proof .screen-button {
+  width: 34%;
+  border-radius: 3%;
+  overflow: hidden;
+  transform: rotate(-7deg);
+  box-shadow: 0 1px 2px #3720323d, 0 18px 30px -12px #35254280;
+}
+.primer-proof .screen-button:nth-of-type(2) {
+  transform: translateY(3%) rotate(6deg);
+}
+.primer-proof .hand {
+  position: absolute;
+  bottom: 2.3%;
+  font-size: clamp(17px, 1.65vw, 25px);
+  color: #473758;
+}
+.story-night,
+.ink-night {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.32fr 1fr 1fr;
+  gap: var(--gutter);
+  padding: var(--gutter);
+  color: #fbf7f1;
+}
+.story-night {
+  background: linear-gradient(90deg, #100e10cb, #100e1045),
+    url('/projects/orot/street.webp') center / cover, #221919;
+}
+.folio .story-night,
+.folio-desk,
+.margin-diptych,
+.wave-plate figure,
+.flower-passes figure {
+  margin: 0;
+}
+.story-prints {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 15%;
+}
+.story-prints img {
+  width: 48%;
+  border: clamp(3px, .45vw, 7px) solid #fbf6e8;
+  box-shadow: 0 14px 20px #0008;
+  transform: rotate(-8deg);
+}
+.story-prints img + img {
+  margin-left: -5%;
+  transform: translateY(7%) rotate(8deg);
+}
+.story-library .hand {
+  font-size: clamp(23px, 2.2vw, 34px);
+  color: #e6d7ef;
+  transform: rotate(-3deg);
+}
+.story-library p + p,
+.folio-desk figcaption {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+.story-night .device,
+.ink-night .device {
+  box-shadow: 0 0 0 1px #ffffff45, 0 30px 44px #000a;
+}
+.story-night .device:last-child,
+.ink-night > .screen-button {
+  transform: translateY(5%);
+}
+.folio .reward-story {
+  margin-top: calc(var(--chapter-space) * .65);
+  min-height: 0;
+}
+.folio .reward-copy a {
+  width: fit-content;
+  color: #904456;
+}
+.folio .reward-object {
+  background: radial-gradient(ellipse at 60% 30%, #ffdb7db3, transparent 49%);
+}
+.folio .reward-object img {
+  object-fit: contain;
+}
+
+/* diple: the left page is a live type proof, the right is an iPhone capture. */
+.reader-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e7d8b8;
+}
+.reading-proof,
+.reader-proof-screen {
+  padding: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.reading-proof {
+  --stock: #f9f1dc;
+  background: linear-gradient(90deg, transparent 92%, #4f321223),
+    url('/sketchbook/paper.webp') center / 320px, var(--stock);
+  background-blend-mode: multiply;
+  color: #352b24;
+}
+.reading-proof:has([value="sand"]:checked) { --stock: #e3caa3; }
+.reading-proof:has([value="sage"]:checked) { --stock: #c1ceb9; }
+.reading-proof:has([value="night"]:checked) {
+  --stock: #20232a;
+  color: #fbf4df;
+}
+.reading-proof blockquote {
+  font: 410 clamp(24px, 2.7vw, 42px)/1.44 var(--font-serif);
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+  margin: 0;
+}
+.reading-proof mark {
+  background: linear-gradient(-2deg, transparent 10%, #deb73769 11% 74%, transparent 76%);
+  color: inherit;
+  padding: 0 .05em;
+}
+.reading-proof cite {
+  margin: 25px 0 var(--gutter);
+  font: italic 15px/1.6 var(--font-serif);
+}
+.reading-proof fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  min-inline-size: 0;
+  font-size: 12px;
+}
+.reading-proof legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.reading-proof label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  cursor: pointer;
+}
+.reading-proof input {
+  appearance: none;
+  margin: 0;
+  width: 21px;
+  height: 21px;
+  color: inherit;
+  border-radius: 50%;
+  border: 1px solid #7163547a;
+  cursor: pointer;
+  background: #f9f1dc;
+}
+.reading-proof input[value="sand"] { background: #e3caa3; }
+.reading-proof input[value="sage"] { background: #c1ceb9; }
+.reading-proof input[value="night"] { background: #20232a; }
+.reading-proof input:checked {
+  outline: 1px solid;
+  outline-offset: 2px;
+}
+.reading-proof input:focus-visible {
+  outline: 2px dashed;
+  outline-offset: 3px;
+}
+.reader-proof-screen {
+  align-items: center;
+  background: linear-gradient(90deg, #4f32121f, transparent 8%),
+    url('/sketchbook/paper.webp') center / 320px, #d5bda0;
+  background-blend-mode: multiply;
+}
+.reader-proof-screen .device {
+  width: min(295px, 68%);
+  transform: rotate(5deg);
+}
+.margin-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.margin-diptych .device:first-child {
+  transform: translateY(-4%);
+}
+.margin-diptych .device + .device {
+  transform: translateY(4%);
+}
+.writing-desk {
+  background: #b9c9cc url('/sketchbook/paper.webp') center / 340px;
+  background-blend-mode: multiply;
+  padding: var(--gutter) var(--gutter) calc(var(--gutter) * .7);
+}
+.writing-desk .chapter-heading em,
+.writing-desk .chapter-heading > .eyebrow,
+.writing-desk .chapter-heading > .eyebrow > span:first-child {
+  color: #334753;
+}
+.folio-desk figcaption {
+  margin: 32px auto 0;
+  max-width: 62ch;
+  text-align: center;
+}
+
+/* inkept: a botanical sheet, a diagram and its night-time counterpart. */
+.flower-proofs {
+  padding: var(--gutter);
+  background: #f6f2e6 url('/sketchbook/paper.webp') center / 360px;
+  background-blend-mode: multiply;
+}
+.flower-passes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  background: radial-gradient(circle, #708aaa47 1px, transparent 1.1px) center / 18px 18px;
+  border-block: 1px solid #8697b540;
+}
+.flower-passes figure {
+  text-align: center;
+  padding: 10% 4%;
+}
+.flower-passes figure + figure {
+  border-left: 1px dashed #94868177;
+}
+.flower-passes img {
+  width: 78%;
+}
+.flower-passes figcaption,
+.wave-plate figcaption {
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.flower-passes figcaption > span:first-child {
+  font: 20px/1 chemical, sans-serif;
+  color: var(--blue);
+  margin-right: 10px;
+}
+.wave-plate {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  align-items: center;
+  padding: var(--gutter);
+  gap: 10%;
+  background: linear-gradient(90deg, transparent 3%, #c64b4559 3% calc(3% + 1px), transparent 0),
+    url('/sketchbook/paper.webp') center / 330px, #fdfaf2;
+  background-blend-mode: multiply;
+}
+.wave-plate .chapter-heading + p,
+.ink-night .chapter-heading + p {
+  margin-top: 26px;
+}
+.wave-plate figure {
+  margin-top: 32px;
+  text-align: center;
+}
+.wave-plate .loop-video {
+  mix-blend-mode: multiply;
+}
+.wave-plate > .screen-button,
+.ink-night > .screen-button {
+  overflow: hidden;
+  border-radius: 14.4% / 6.7%;
+  box-shadow: 0 1px 2px #2b262238, 0 24px 40px -15px #3a2a1a61;
+}
+.ink-night {
+  background: #16191e radial-gradient(ellipse at 75% 65%, #44405c, transparent 60%);
+}
+.ink-night .chapter-heading .eyebrow,
+.ink-night .chapter-heading .eyebrow > span:first-child,
+.ink-night .chapter-heading em {
+  color: #bcd4f8;
+}
+.ink-night > .screen-button {
+  box-shadow: 0 0 0 1px #e1e9fa57, 0 24px 48px -12px #000d;
+}
+
+/* Notes are here for readers who want specifics, rather than a second pitch. */
+.folio-notes {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--gutter);
+}
+.folio-notes h2 {
+  margin-top: 13px;
+  font-size: clamp(32px, 3.2vw, 50px);
+  line-height: 1.14;
+  letter-spacing: -.05em;
+}
+.folio-notes details {
+  border-top: 1px dashed #77726a80;
+}
+.folio-notes details:last-child {
+  border-bottom: 1px dashed #77726a80;
+}
+.folio-notes summary {
+  list-style: none;
+  padding: 18px 0;
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -.025em;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+.folio-notes summary::-webkit-details-marker { display: none; }
+.folio-notes summary::after {
+  content: "+";
+  color: var(--blue);
+  margin-left: auto;
+  font: 30px/1 chemical, sans-serif;
+}
+.folio-notes details[open] summary::after { content: "−"; }
+.folio-notes details p {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 24px;
+  max-width: 60ch;
+}
+.folio .case-try {
+  margin-bottom: clamp(28px, 5vw, 60px);
+}
+.folio .case-contact-actions {
+  flex-wrap: wrap;
+}
+.folio-end {
+  margin: 0;
+  border: 0;
+}
+.folio-end a:last-child { margin-left: auto; }
+.folio-end a {
+  font-size: 12px;
+  gap: 4px;
+  color: var(--text);
+}
+.folio .next-chemical h2 {
+  font-family: chemical, sans-serif;
+  color: #9e5165;
+}
+.folio .next-project .round-link { flex-shrink: 0; }
+
+@media (max-width: 1000px) {
+  .folio .chapter-heading h2 { font-size: 3.9vw; }
+  .folio .case-facts dd { font-size: 12px; }
+  .folio .chapter-heading > .eyebrow { letter-spacing: .1em; }
+  .folio .case-try { flex-wrap: wrap; }
+  .folio .case-contact-actions { gap: 16px; }
+  .folio .decision-section { column-gap: 30px; }
+  .folio-line { font-size: 2.72cqw; }
+  .case-diple .folio-line { font-size: 2cqw; }
+  .folio-index a { gap: 7px; font-size: 13px; }
+  .story-night,
+  .ink-night { gap: 3.4vw; }
+  .story-prints { width: 87%; }
+  .story-library p + p { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .folio-cover .cover-topline,
+  .folio-cover .cover-bottomline { padding-block: 10px; }
+  .folio-cover .cover-bottomline { gap: 0 10px; }
+  .folio-cover .cover-bottomline a { min-height: 44px; }
+  .folio .case-overview { gap: 20px; }
+  .folio .chapter-heading h2 { font-size: clamp(29px, 7.8vw, 40px); }
+  .folio .case-overview h2 { font-size: clamp(29px, 8.3vw, 42px); }
+  .folio .motion-intro { margin-bottom: 32px; }
+  .folio-index { justify-content: flex-start; gap: 0 23px; }
+  .folio-index a > span:first-child { font-size: 18px; }
+  .folio-notes,
+  .reader-spread { grid-template-columns: minmax(0, 1fr); }
+  .story-night,
+  .ink-night {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 5vw;
+    padding-bottom: 10vw;
+  }
+  .story-library,
+  .ink-night > div:first-child { grid-column: 1 / -1; }
+  .story-library { display: flex; align-items: center; gap: 7%; }
+  .story-prints { margin: 0; width: 35%; flex-shrink: 0; }
+  .primer-detail { width: 140%; left: -19%; }
+  .primer-proof {
+    position: relative;
+    inset: auto;
+    padding: 8% 0 14%;
+  }
+  .primer-proof .hand { bottom: 3%; }
+  .reader-proof-screen { padding-block: 9%; }
+  .reader-proof-screen .device { width: min(58%, 250px); }
+  .reading-proof blockquote { font-size: clamp(23px, 5.8vw, 34px); }
+  .reading-proof cite { font-size: 13px; }
+  .margin-diptych { padding: 5% 0; }
+  .folio-desk figcaption { margin-top: 24px; font-size: 13px; }
+  .flower-passes { margin-inline: -12px; }
+  .flower-passes img { width: 95%; }
+  .flower-passes figcaption { margin-top: 8px; font-size: 11px; }
+  .flower-passes figcaption > span:first-child { display: block; margin: 0 0 7px; font-size: 16px; }
+  .wave-plate { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .wave-plate > .screen-button { width: min(68%, 280px); margin: auto; }
+  .wave-plate figure { margin-top: 16px; }
+  .wave-plate figcaption { margin-top: 6px; }
+  .folio .reward-copy > .hand { margin: 24px 0 0 3px; }
+  .folio .next-project { gap: 12px; }
+  .folio .next-chemical h2 { font-size: clamp(42px, 13.5vw, 78px); }
+}
+@media (max-width: 700px) {
+  .folio-cover .cover-scene { aspect-ratio: .74; }
+  .folio-title,
+  .case-diple .folio-title,
+  .case-inkept .folio-title {
+    text-align: center;
+    transform: none;
+    top: 7cqw;
+    left: 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+  }
+  .folio-title h1 { font-size: 21cqw; }
+  .folio-line,
+  .case-inkept .folio-line,
+  .case-diple .folio-line {
+    position: static;
+    text-shadow: none;
+    margin-top: 2.25cqw;
+    font-size: 4.35cqw;
+    color: inherit;
+  }
+  .folio-cover .folio-phone,
+  .case-inkept .folio-phone,
+  .case-diple .folio-phone {
+    width: 37%;
+    left: 31.5%;
+    top: 66.5%;
+  }
+  .folio-crossing > video { object-position: 79% center; }
+  .folio-crossing::before { background: linear-gradient(#0b0805bf, #0b08056b 40%, transparent 70%); }
+  .folio-crossing .loop-video-state { right: 12px; bottom: 12px; }
+  .case-diple .folio-cover .cover-scene::after { display: none; }
+  .folio-ribbon { width: 5%; height: 13%; }
+  .case-diple .folio-title h1 { font-size: 22cqw; }
+  .case-diple .folio-line { margin-top: 5.4cqw; }
+  .folio-engraving { width: 181%; max-width: none; left: -42%; }
+  .case-diple .folio-phone { left: 46%; transform: translateY(-48%) rotate(5deg); }
+  .folio-leaf {
+    inset: 0 0 47% 0;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 93% 89%, 87% 90%, 78% 88%, 66% 91%, 57% 91%, 40% 94%, 28% 94%, 18% 96%, 12% 95%, 9% 97%, 0 99%);
+    background-size: auto, 100% 6.2cqw, 350px;
+  }
+  .folio-botanical { top: 32%; left: 7%; width: 19%; transform: rotate(-17deg); }
+  .folio-petal { height: 59%; top: auto; bottom: 0; right: -28%; }
+  .case-inkept .folio-title h1 { font-size: 19.5cqw; margin: auto; }
+  .case-inkept .folio-line { margin-top: 4cqw; }
+  .case-inkept .folio-phone { left: 27%; transform: translateY(-50%) rotate(-6deg); }
+}
+@media (max-width: 540px) {
+  .folio .story-library { display: block; }
+  .story-prints { width: 72%; margin: 4% auto 13%; }
+  .folio .case-facts { column-gap: 12px; }
+  .folio .case-facts dt { margin-bottom: 6px; }
+  .folio .case-cover .cover-links { gap: 10px; }
+  .folio .cover-links a { gap: 4px; }
+  .folio .cover-topline { column-gap: 8px; }
+  .folio .cover-bottomline .cover-divider { margin-inline: 3px; }
+  .folio .cover-bottomline a { gap: 4px; }
+  .folio .chapter-heading > .eyebrow { font-size: 10px; }
+  .writing-desk .mac-showcase { margin-inline: -12px; }
+  .folio .view-selector > button { padding-inline: 13px; }
+  .folio .reward-object { min-height: 350px; }
+  .folio .reward-object img { height: 290px; }
+  .folio .reward-ring { width: 61%; height: 79%; }
+  .folio .ring-b { width: 93%; height: 49%; }
+  .folio .reward-label { bottom: 5px; }
+}

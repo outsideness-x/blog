@@ -14,6 +14,9 @@ export type Project = {
   tags: Bilingual[];
   source?: string;
 };
+export type Work = Pick<Project, "slug" | "number" | "name" | "line" | "description" | "tags" | "category"> & {
+  platform: string | Bilingual;
+};
 export const projects: Project[] = [
   {
     slug: "orot",
@@ -171,6 +174,50 @@ export const projects: Project[] = [
           ru: "Превратите отрывок в карточку. FSRS рассчитает время повторения, а заметки останутся обычными файлами в выбранной папке.",
         },
       },
+    ],
+  },
+];
+
+// The two non-app studies share the catalogue, not the App Store route.
+export const works: Work[] = [
+  ...projects,
+  {
+    slug: "chemical",
+    number: "04",
+    name: "chemical",
+    platform: { en: "Typeface", ru: "Шрифт" },
+    category: { en: "Latin, Cyrillic & Hangul", ru: "Латиница, кириллица и хангыль" },
+    line: {
+      en: "A pen that never draws the same letter twice.",
+      ru: "Перо, которое не рисует одну букву дважды.",
+    },
+    description: {
+      en: "A hand-drawn marker typeface for Latin, Cyrillic and all 11,172 Hangul syllables, inked by a simulated felt-tip pen.",
+      ru: "Рукописный шрифт для латиницы, кириллицы и всех 11 172 слогов хангыля. Штрихи рисует программный фломастер.",
+    },
+    tags: [
+      { en: "Type design", ru: "Дизайн шрифта" },
+      { en: "Tooling", ru: "Инструменты" },
+    ],
+  },
+  {
+    slug: "corium",
+    number: "05",
+    name: "CORIUM",
+    platform: { en: "Studio", ru: "Студия" },
+    category: { en: "Identity, web & motion", ru: "Айдентика, сайт и анимация" },
+    line: {
+      en: "A studio website in the form of a magazine.",
+      ru: "Сайт студии в формате журнала.",
+    },
+    description: {
+      en: "I designed the first issue of my studio’s site, Soft Tissue, around a halftone portrait, a red eye and a sequence of spreads that open as you scroll.",
+      ru: "Первый выпуск сайта моей студии называется Soft Tissue. На обложке — растровый портрет с красным глазом. За ним — развороты, которые раскрываются при прокрутке.",
+    },
+    tags: [
+      { en: "Art direction", ru: "Арт-дирекшн" },
+      { en: "Identity", ru: "Айдентика" },
+      { en: "Creative coding", ru: "Креативный код" },
     ],
   },
 ];

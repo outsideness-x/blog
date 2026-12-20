@@ -110,18 +110,18 @@ export function roundedRect(x, y, w, h, r, per = 8) {
 // ---------- the soft palette shared by every page
 export const COLORS = {
   ink: "#2e2722",
-  graphite: "#7a766f",
-  blue: ["#93add6", "#9cb4da", "#8ca8d2", "#a2badd"],
-  blueDark: "#6d89ba",
-  pink: ["#e2a8b8", "#e7b0bf", "#dba2b3"],
-  pinkDark: "#c48799",
-  lilac: "#b3aad6",
-  green: ["#a5b889", "#9bb183", "#afc093"],
-  greenDark: "#6f8a5b",
-  yellow: "#e9cd84",
-  orange: "#d9a465",
-  butter: "#eed9a0",
-  sage: "#a9c0a2",
+  graphite: "#625d5c",
+  blue: ["#699ce0", "#80ace7", "#658cd2", "#8dbbe7"],
+  blueDark: "#385a9e",
+  pink: ["#e8899e", "#f0a2ae", "#d87994"],
+  pinkDark: "#b84969",
+  lilac: "#947cc9",
+  green: ["#91af71", "#78a072", "#adc577"],
+  greenDark: "#416e56",
+  yellow: "#ffcb4e",
+  orange: "#d98831",
+  butter: "#ffda85",
+  sage: "#83ac89",
 };
 
 // ---------- a sketch: its own randomness, light and layers
@@ -263,6 +263,12 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       `<path d="${polyPath(shape)}" fill="${color}"${opacity < 1 ? ` opacity="${opacity}"` : ""}/>`,
     );
   }
+  function dotWash(c, r, color, opacity = 1, layer = "dots") {
+    const ring = Array.from({ length: 12 }, (_, i) =>
+      polar(c, r * rnd(0.9, 1.08), (i * Math.PI) / 6),
+    );
+    wash(ring, color, layer, { smooth: false, opacity });
+  }
   function knockout(pts, smooth = true) {
     cur.knock.push(
       `<path d="${polyPath(smooth ? resample(spline(pts, true), 1.2) : pts)}"/>`,
@@ -271,7 +277,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
   // A closed outline in ink, split into strokes with a gap where the light falls.
   function contourStrokes(closedPts, center, o = {}) {
     const { w = 1.3, gapAt = LIGHT, gap = deg(26), pieces = 2 } = o;
-    const line = resample(closedPts, 0.7);
+    const line = resample([...closedPts, closedPts[0]], 0.7);
     const n = line.length;
     const angOf = (p) => Math.atan2(p[1] - center[1], p[0] - center[0]);
     const dist = (x, y) =>
@@ -406,7 +412,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       (_, k) => rotation + (k * 2 * Math.PI) / n + deg(rnd(-4, 4)),
     );
     const sizes = axes.map(() => R * rnd(0.9, 1.06));
-    const dipsR = axes.map(() => R * rnd(0.5, 0.6));
+    const dipsR = axes.map(() => R * rnd(0.46, 0.58));
     const span = (k) => {
       const ax = axes[k];
       const prev = axes[(k + n - 1) % n] - (k === 0 ? 2 * Math.PI : 0);
@@ -454,13 +460,20 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
         detail ? 22 : 14,
         rnd(3, 5),
       );
-      edge.slice(0, -1).forEach(([rr, aa]) => contour.push(P(rr, aa)));
+      // Slightly rolled, uneven petal lips. Each cleft belongs to both petals.
+      const ripple = noise1D(edge.length, 5);
+      edge.forEach(([rr, aa], i) => {
+        if (i === 0) return;
+        const t = i / (edge.length - 1);
+        contour.push(P(rr + R * ripple[i] * Math.sin(t * Math.PI) * 0.045, aa));
+      });
       dips.push(P(dipsR[k], a1));
     }
     knockout(
       contour.filter((_, i) => i % 2 === 0).map((p) => lerp(p, c, 0.04)),
     );
-    const off = [rnd(-1, 1) * R * 0.07, rnd(-1, 1) * R * 0.07];
+    const off = [rnd(-1, 1) * R * 0.035, rnd(-1, 1) * R * 0.035];
+    wash(contour, "#bfd9f3", "wash", { smooth: false, opacity: 0.73 });
     for (let k = 0; k < n; k++) {
       const { mid } = span(k);
       const h = span(k).h * 0.93;
@@ -477,7 +490,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
         ...outer.map(([rr, aa]) => P(rr, aa)),
         P(R * 0.31, mid + h * 0.55),
       ].map((p) => add(p, off));
-      wash(petal, color, "wash", { opacity: 0.85 });
+      wash(petal, color, "wash", { opacity: 0.91 });
       const rim = petalEdge(
         sizes[k] * 0.93,
         mid,
@@ -493,10 +506,31 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
           .reverse()
           .map(([rr, aa]) => P(rr * rnd(0.6, 0.7), aa)),
       ].map((p) => add(p, off));
-      wash(tint, color, "wash", { opacity: 0.5 });
       const facing = Math.cos(mid - LIGHT);
+      const side = Math.sin(mid - LIGHT) > 0 ? 1 : -1;
+      wash(tint, facing > 0.2 ? "#a5dcff" : "#767dce", "wash", { opacity: 0.5 });
+      const at = (u, v) => P(sizes[k] * u, mid + side * h * v);
+      // A bleeding pool near the throat, a dry gap and a few radiating veins.
+      wash(
+        [at(0.21, 0), at(0.59, -0.68), at(0.5, -0.18), at(0.76, 0.08),
+          at(0.57, 0.24), at(0.72, 0.73), at(0.38, 0.65)],
+        "#4c5ab0", "glaze", { opacity: 0.54 },
+      );
+      for (let j = -1; j <= 1; j++) {
+        const b = j * 0.5 + rnd(-0.08, 0.08);
+        inkStroke([at(0.27, b), at(0.5, b * 0.73), at(rnd(0.62, 0.86), b)], {
+          w: detail ? 1.1 : 0.64,
+          color: COLORS.blueDark, opacity: 0.78, tin: 1, tout: R * 0.32,
+        });
+        if (detail || j === -1)
+          inkStroke([at(0.25, b - 0.1), at(0.46, b * 0.73 - 0.1), at(0.65, b - 0.08)], {
+            color: "#fffef3", w: R * 0.046, opacity: 0.74, tin: 1, tout: R * 0.28,
+          });
+      }
+      inkStroke([at(0.82, -0.85), at(0.92, -0.61), at(0.95, rnd(-0.3, 0.2))], {
+        color: "#ffffef", w: R * 0.058, opacity: facing > 0 ? 0.9 : 0.45, tin: 2, tout: 3,
+      });
       if (facing < -0.2 || (detail && facing < 0.3)) {
-        const side = Math.sin(mid - LIGHT) > 0 ? 1 : -1;
         const glaze = [
           [R * 0.36, mid + side * h * 0.1],
           [R * 0.62, mid + side * h * 0.72],
@@ -509,23 +543,15 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
         });
       }
     }
-    const eyeR = R * 0.25;
-    wash(
-      Array.from({ length: 9 }, (_, k) =>
-        P(eyeR * rnd(0.88, 1.08), (k / 9) * Math.PI * 2),
-      ),
-      COLORS.yellow,
-      "yellow",
-    );
-    if (detail || R > 14) {
-      wash(
-        Array.from({ length: 7 }, (_, k) =>
-          P(eyeR * 0.5 * rnd(0.85, 1.1), (k / 7) * Math.PI * 2),
-        ),
-        COLORS.orange,
-        "yellow",
-        { opacity: 0.75 },
-      );
+    // Five raised scales around the eye catch light on their upper edge.
+    for (const ax of axes) {
+      const eye = (u, v) => P(R * u, ax + v);
+      wash([eye(0.08, 0), eye(0.28, -0.5), eye(0.36, 0), eye(0.28, 0.5)], "#fff9db", "yellow");
+      wash([eye(0.05, 0), eye(0.2, -0.64), eye(0.28, 0), eye(0.2, 0.64)], COLORS.yellow, "fine");
+      inkStroke([eye(0.16, -0.6), eye(0.2, -0.12), eye(0.14, 0.6)], {
+        w: R * 0.052, tin: 0.6, tout: 1.2, color: COLORS.orange, layer: "fine",
+      });
+      dotWash(eye(0.21, 0), R * 0.027, "#fffae5");
     }
     contourStrokes(contour, c, {
       w: inkW,
@@ -560,7 +586,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
     inkStroke(ring, { w: inkW * 0.55, tin: 1, tout: 2, layer: "fine" });
     wash(
       Array.from({ length: 6 }, (_, k) =>
-        P(R * 0.05 * rnd(0.8, 1.2), (k / 6) * Math.PI * 2),
+        P(R * 0.082 * rnd(0.8, 1.2), (k / 6) * Math.PI * 2),
       ),
       COLORS.ink,
       "dots",
@@ -568,19 +594,15 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
     if (detail) {
       axes.forEach((ax, k) => {
         const r = sizes[k];
-        [-0.34, 0, 0.34].forEach((da) => {
-          const s0 = P(r * 0.34, ax + da * 0.32);
-          const m = P(r * (da ? 0.52 : 0.58), ax + da * 0.7);
-          const e = P(r * (da ? 0.64 : 0.74), ax + da * 0.9);
-          inkStroke([s0, m, e], {
-            w: 0.7,
-            tin: 1,
-            tout: 9,
-            layer: "fine",
-            color: "#4d6a9c",
-            opacity: 0.5,
+        for (let i = 0; i < 16; i++) {
+          const a = ax + rnd(-0.46, 0.46);
+          const start = r * rnd(0.52, 0.82);
+          inkStroke([P(start, a), P(start + rnd(2, 7), a + 0.026)], {
+            w: rnd(0.45, 0.95), tin: 1, tout: 3, layer: "fine",
+            color: i % 4 ? COLORS.blueDark : "#fffef6", opacity: rnd(0.24, 0.64),
           });
-        });
+          dotWash(P(r * rnd(0.35, 0.88), a), rnd(0.23, 0.85), COLORS.blueDark, 0.49);
+        }
       });
     }
     return { center: c, R };
@@ -639,6 +661,12 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
         tout: 3,
       },
     );
+    inkStroke([at(0.35, away * 0.08), at(0.68, away * 0.27), at(0.97, 0)], {
+      w: 0.76, tin: 1, tout: 2, color: COLORS.pinkDark,
+    });
+    inkStroke([at(0.37, -away * 0.48), at(0.66, -away * 0.38), at(0.84, -away * 0.18)], {
+      w: size * 0.09, tin: 1, tout: 2, color: "#fff6df",
+    });
     const cal = [
       at(-0.1, 0.2),
       at(0.12, 0.55),
@@ -721,6 +749,10 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       right.push(add(sub(line[i], mul(nr, hw)), [0.5, 0.4]));
     }
     wash([...left, ...right.reverse()], color, "wash", { smooth: false });
+    if (width > 2) {
+      inkStroke(left, { raw: true, w: width * 0.31, color: COLORS.greenDark, opacity: 0.78 });
+      inkStroke(right, { raw: true, w: width * 0.25, color: "#efe9ae", opacity: 0.85 });
+    }
   }
   // scorpioid cyme: a stalk whose curvature tightens into a coil of buds
   function cyme(start, heading, length, curl, plan) {
@@ -810,6 +842,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       Math.pow(Math.sin(Math.PI * Math.pow(t, 0.78)), 0.8) *
       (0.55 + 0.45 * Math.min(1, t / 0.12));
     const asym = rnd(0.88, 1.08);
+    const ripple = noise1D(N + 1, 8);
     const left = [];
     const right = [];
     for (let i = 0; i <= N; i++) {
@@ -818,8 +851,9 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       const pb = rib[Math.min(N, i + 1)];
       const nr = perp(norm(sub(pb, pa)));
       const tw = twist ? 1 - twist * Math.max(0, (t - 0.45) / 0.55) : 1;
-      left.push(add(rib[i], mul(nr, (prof(t) / 2) * asym * tw)));
-      right.push(sub(rib[i], mul(nr, prof(t) / 2 / asym)));
+      const hw = prof(t) / 2;
+      left.push(add(rib[i], mul(nr, hw * asym * tw * (1 + 0.09 * ripple[i]))));
+      right.push(sub(rib[i], mul(nr, hw / asym * (1 + 0.08 * ripple[N - i]))));
     }
     const centerPt = lerp(base, tip, 0.5);
     const leftOut = norm(sub(left[N >> 1], rib[N >> 1]));
@@ -846,7 +880,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       shade.filter((_, i) => i % 3 === 0),
       COLORS.greenDark,
       "glaze",
-      { opacity: 0.45 },
+      { opacity: 0.59 },
     );
     const litHalf = shadeLeft ? right : left;
     const pool = [
@@ -858,9 +892,9 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
     ];
     wash(
       pool.filter((_, i) => i % 3 === 0),
-      "#cbd39a",
+      "#ede68c",
       "wash",
-      { opacity: 0.35 },
+      { opacity: 0.6 },
     );
     const lwid = Math.max(0.9, width * 0.04);
     inkStroke(
@@ -881,23 +915,27 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
       raw: true,
       layer: "fine",
     });
-    for (let k = 0; k < 4; k++) {
-      const t = 0.25 + k * 0.15;
-      const i = Math.round(t * N);
-      const sideArr = k % 2 ? left : right;
-      const p0 = rib[i];
-      const p1 = lerp(
-        rib[Math.min(N, i + 5)],
-        sideArr[Math.min(N, i + 5)],
-        0.75,
-      );
-      inkStroke([p0, lerp(p0, p1, 0.5), p1], {
-        w: 0.45,
-        tin: 1,
-        tout: 4,
-        layer: "fine",
-        opacity: 0.5,
-      });
+    inkStroke(rib.slice(1, N - 5).map((p, i) => lerp(p, litHalf[i + 1], 0.1)), {
+      w: width * 0.064, raw: true, color: "#fffbca", opacity: 0.85, tout: 21,
+    });
+    for (const side of [litHalf, half]) {
+      const at = (i, t) => lerp(rib[i], side[i], t);
+      for (let i = 4; i < N - 10; i += Math.round(rnd(4, 7))) {
+        const end = at(i + 8, 0.94);
+        wash([rib[i], at(i + 4, 0.28), end, at(i + 2, 0.53)],
+          side === half ? COLORS.greenDark : "#fae988", "wash", { opacity: 0.54 });
+        inkStroke([rib[i], at(i + 3, 0.56), end], {
+          w: 0.65, tin: 1, tout: 6, layer: "fine", opacity: 0.73, color: "#305337",
+        });
+        inkStroke([at(i + 1, 0.08), at(i + 4, 0.58), end], {
+          w: 0.84, tin: 1, tout: 5, layer: "fine", opacity: 0.66, color: "#fbf6c6",
+        });
+        for (let j = 0; j < 3; j++) {
+          inkStroke([at(i + j, 0.52), at(i + j + 4, rnd(0.74, 1))], {
+            w: 0.47, color: COLORS.greenDark, opacity: 0.72, tin: 1, tout: 2,
+          });
+        }
+      }
     }
     [left, right].forEach((edge, e) => {
       for (let i = 4; i < N - 3; i += Math.round(rnd(3, 5))) {
@@ -956,7 +994,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
 <defs>
   <filter id="graphite" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="4" result="g"/>
-    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.55" result="ga"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 0 0 0 -0.58" result="ga"/>
     <feComposite in="SourceGraphic" in2="ga" operator="in"/>
   </filter>
   <filter id="wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -966,7 +1004,7 @@ export function createSketch({ seed = 1, width, height, light = -130 }) {
     <feMorphology in="soft" operator="erode" radius="1.3" result="inner"/>
     <feGaussianBlur in="inner" stdDeviation="1.8" result="innerSoft"/>
     <feComposite in="soft" in2="innerSoft" operator="out" result="rim"/>
-    <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.5 0" result="body"/>
+    <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.64 0" result="body"/>
     <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="mot"/>
     <feColorMatrix in="mot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -0.35" result="motA"/>
     <feComposite in="body" in2="motA" operator="in" result="mottled"/>
@@ -1002,6 +1040,7 @@ ${body}
     inkLine,
     pencilLine,
     wash,
+    dotWash,
     knockout,
     contourStrokes,
     hatch,

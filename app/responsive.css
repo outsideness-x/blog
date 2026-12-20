@@ -203,30 +203,6 @@ html {
   .project-art {
     container-type: inline-size;
   }
-  .selected-grid .inkept-hand,
-  .work-row-art .inkept-hand {
-    max-width: 75%;
-    font-size: 7.8cqw;
-    left: 6%;
-    top: 7%;
-    line-height: 1.15;
-  }
-  .selected-grid .inkept-art-flower,
-  .work-row-art .inkept-art-flower {
-    width: 24cqw;
-    right: 3%;
-    top: 4%;
-  }
-  .selected-grid .pencil-loop,
-  .work-row-art .pencil-loop {
-    top: 38%;
-    width: 52%;
-    left: 6%;
-  }
-  .selected-grid .inkept-screen,
-  .work-row-art .inkept-screen {
-    top: 48%;
-  }
   .artbook .hero-paper {
     width: 40cqw;
     right: 2%;

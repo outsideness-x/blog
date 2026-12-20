@@ -9,6 +9,8 @@
 
 ## Projects
 
+- Catalogue prints: `orot/welcome.webp` is the English introduction captured in the OROT iPhone simulator. `orot/street.webp` is a frame from [정규송 Nui MALAMA’s night street footage](https://www.pexels.com/video/night-street-traffic-in-urban-setting-40718739/) via CORIUM ([licence](https://www.pexels.com/license/)). `inkept/studio.webp` is the studio’s Mac and iPhone still life. `public/projects/corium` holds the studio study.
+
 - `public/projects/orot`: original OROT icon, artwork and screenshots from the author's OROT and orot-landing projects. `reading-hd.webp` and `grammar-hd.webp` are the 1320 px App Store screens (`OROT/exports/appstore`), shown inside the CSS iPhone.
 - `public/projects/orot/motion`: interaction clips and the mascot's idle and hello animations (`OROT/exports/mascot`), re-encoded to 600–720 px H.264 without audio, with WebP posters. The six interaction clips were re-recorded on 2026-10-16 from the current app (a Debug build in an iPhone 17 Pro simulator, English, through the app's own `--ui-testing` launch seams). For the 외웠다 stamp, one seeded card was given twelve days of memory so that a single answer makes the word learned.
 - `public/projects/orot/brand`: the mascot model sheet and poses (`OROT/docs/design/mascot`), the six alternate app icons (`OROT/docs/design/app_icon/concepts`), slides of the first Hangul carousel and the 창문 reel (`OROT/instagram`).

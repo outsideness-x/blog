@@ -131,9 +131,6 @@ export function Sketchbook() {
             25
           </span>
         </div>
-        <span className="sketchbook-ribbon" aria-hidden="true">
-          <span />
-        </span>
       </div>
     </section>
   );

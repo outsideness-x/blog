@@ -1,6 +1,6 @@
 # chemical pink — portfolio
 
-A bilingual portfolio for Alex, a UI/UX designer and iOS developer. Pages: Home, Projects (case studies for OROT, diple. and inkept, and a page for the chemical typeface), Playground and Contact. English is the default; the Russian preference persists locally.
+A bilingual portfolio for Alex, a UI/UX designer and iOS developer. Pages: Home, Projects (OROT, diple., inkept, the chemical typeface and CORIUM design studio), Playground and Contact. English is the default; the Russian preference persists locally.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ npx playwright install chromium webkit
 npm run test:responsive
 ```
 
-Responsive checks cover all eight pages in English and Russian at sixteen widths from 320 to 1440px, including both sides of the layout breakpoints, plus navigation, the contact brief, previews and interactive controls. They check for horizontal overflow, overlapping controls, clipped text and emoji-based decorative icons. Mobile screenshots are saved in `test-results/`. Set `TEST_ORIGIN` to check an already running site; otherwise the suite starts an isolated development server.
+Responsive checks cover all nine pages in English and Russian at sixteen widths from 320 to 1440px, including both sides of the layout breakpoints, plus navigation, the contact brief, previews and interactive controls. They check for horizontal overflow, overlapping controls, clipped text and emoji-based decorative icons. Mobile screenshots are saved in `test-results/`. Set `TEST_ORIGIN` to check an already running site; otherwise the suite starts an isolated development server.
 
 Use `NEXT_DIST_DIR=.next-build npm run build` to build separately while the development server is running, and `NEXT_DIST_DIR=.next-build npx next start -p 3100` with `TEST_ORIGIN=http://127.0.0.1:3100` to smoke-test that build. Set `NEXT_PUBLIC_SITE_URL` to the production origin before deployment; otherwise `mini-blog.vercel.app` is used for canonical URLs, link previews and the sitemap. The build fetches Literata from Google Fonts once and self-hosts it.
 

@@ -1,0 +1,364 @@
+.case {
+  --rose: #eca5d4;
+  --wine: #872337;
+  --interval: clamp(68px, 8.5vw, 124px);
+  --space: clamp(22px, 3.8vw, 60px);
+}
+
+.case figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.case .cover {
+  height: auto;
+  background: #080809;
+}
+
+.cover picture,
+.cover img,
+.organ img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.opening {
+  margin: var(--interval) auto;
+  text-align: center;
+  max-width: 58rem;
+}
+
+.case .opening h2 {
+  font: 400 clamp(44px, 6.4vw, 94px) / 1.07 var(--font-serif);
+  letter-spacing: -0.07em;
+  margin-block: 0.28em 0.4em;
+  text-wrap: balance;
+}
+
+.opening > p + h2 + p,
+.copy > p:not(:first-child),
+.intro > p {
+  font-size: clamp(16px, 1.27vw, 18px);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.opening > p + h2 + p {
+  max-width: 39em;
+  color: var(--text);
+  margin-inline: auto;
+}
+
+.opening > span {
+  display: inline-block;
+  margin-top: 1em;
+  transform: rotate(-4deg);
+  color: var(--wine);
+  font-size: clamp(19px, 2vw, 28px);
+}
+
+.intro,
+.masthead,
+.atlas {
+  display: grid;
+  align-items: center;
+  gap: var(--space);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.intro {
+  margin-bottom: var(--space);
+}
+
+.intro h2,
+.copy h2 {
+  margin-block: 0.33em 0;
+  font-size: clamp(34px, 4vw, 62px);
+  letter-spacing: -0.057em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.intro > p,
+.masthead .copy > p:not(:first-child) {
+  color: var(--text);
+}
+
+.copy > p:not(:first-child) {
+  margin-top: 1em;
+}
+
+/* The pink proof is stationary; only slices of the original lettering move. */
+.masthead {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  padding-top: var(--space);
+  border-top: 1px dashed #77726a80;
+}
+
+.proof {
+  --mark: url("/projects/corium/wordmark.webp");
+  display: block;
+  cursor: pointer;
+  padding: 11% 6% 3%;
+  background: #101011;
+  color: #f3efe6;
+  box-shadow: 0 0 0 7px var(--paper), 0 18px 28px -17px #3a2a1a99;
+  transform: rotate(1.2deg);
+}
+
+.mark {
+  display: block;
+  position: relative;
+  aspect-ratio: 1220 / 293;
+  margin-bottom: 10%;
+}
+
+.mark::before,
+.mark > span {
+  position: absolute;
+  inset: 0;
+}
+
+.mark::before {
+  content: "";
+  background: var(--rose);
+  mask: var(--mark) center / contain no-repeat;
+  opacity: 0;
+}
+
+.mark > span {
+  background: var(--mark) center / contain no-repeat;
+  clip-path: inset(var(--cut));
+}
+
+.mark > span:nth-child(1) { --cut: 0 0 74% 0; --shift: -0.6%; }
+.mark > span:nth-child(2) { --cut: 26% 0 68% 0; --shift: 3%; }
+.mark > span:nth-child(3) { --cut: 32% 0 44% 0; --shift: -2%; }
+.mark > span:nth-child(4) { --cut: 56% 0 32% 0; --shift: 4.5%; }
+.mark > span:nth-child(5) { --cut: 68% 0 0 0; --shift: -1%; }
+
+.proof:has(:checked) .mark::before {
+  opacity: 1;
+}
+
+.proof:has(:checked) .mark > span {
+  transform: translateX(var(--shift));
+}
+
+.switch,
+.views label {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.switch {
+  border-top: 1px solid #f3efe64a;
+  padding-top: 2%;
+  justify-content: center;
+}
+
+.proof input,
+.views input {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--rose);
+  color-scheme: dark;
+}
+
+.proof:has(:focus-visible),
+.views label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.proof:has(:focus-visible) {
+  outline-color: var(--blue);
+  outline-offset: 10px;
+}
+
+.issue {
+  margin-block: var(--interval);
+}
+
+/* An open binding on the first print. The two loose spreads stay flat. */
+.desk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
+}
+
+.desk figure:first-child {
+  grid-column: 1 / -1;
+  background: #65222f url("/sketchbook/paper.webp") center / 320px;
+  background-blend-mode: multiply;
+  padding: 5.5% 11% 2.5%;
+  color: #f8eee3;
+}
+
+.sheet {
+  box-shadow: 0 2px 3px #2419114d, 0 24px 32px -21px #24191180;
+}
+
+.desk figure:first-child .sheet {
+  transform: rotate(-1.1deg);
+  box-shadow:
+    0 1px #cec8be,
+    0 3px #877462,
+    0 5px #c2b9ae,
+    0 8px 8px #12020363,
+    0 24px 35px -10px #120203ab;
+}
+
+.desk figure:first-child .sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 34%, #fff1 42%, #14090630 48%, #1005037a 49.9%,
+    #10050385 50%, #12070426 51%, #fff1 55%, transparent 65%);
+}
+
+.desk figcaption {
+  margin-top: 17px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.desk figure:first-child figcaption {
+  text-align: center;
+  margin-top: 4.5%;
+}
+
+.desk figure:not(:first-child) figcaption {
+  color: var(--text);
+}
+
+.atlas {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  margin-bottom: var(--interval);
+  padding: var(--space);
+  color: #f3efe6;
+  background: #090909;
+  box-shadow: 0 0 0 8px var(--paper), 0 22px 40px -24px #3a2a1a99;
+}
+
+.atlas .copy h2 {
+  font: 400 clamp(38px, 5vw, 74px) / 1.1 var(--font-serif);
+  letter-spacing: -0.075em;
+}
+
+.atlas em {
+  color: var(--rose);
+}
+
+.folio,
+.views legend {
+  font-size: 11px;
+  line-height: 1.55;
+  letter-spacing: 0.13em;
+  color: #ddcfc7;
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin: 2em 0 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.views legend {
+  display: block;
+  width: 100%;
+  border-top: 1px solid #f3efe64a;
+  padding: 16px 0 6px;
+}
+
+.views label:has(:checked) {
+  color: var(--rose);
+}
+
+.organ {
+  display: grid;
+}
+
+.organ img {
+  grid-area: 1 / 1;
+}
+
+.organ img:last-child {
+  opacity: 0;
+}
+
+.atlas:has(input[value="xray"]:checked) .organ img:last-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark > span {
+    transition: transform 450ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .mark::before {
+    transition: opacity 220ms;
+  }
+  .organ img:last-child {
+    transition: opacity 560ms ease;
+  }
+}
+
+@media (max-width: 900px) {
+  .masthead,
+  .intro,
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proof {
+    margin: 12px 6px 0;
+  }
+  .atlas .copy h2 {
+    font-size: clamp(32px, 9.5vw, 62px);
+  }
+  .organ {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+  .views {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+  }
+  .desk figure:first-child {
+    padding: 7% 4% 5%;
+  }
+  .desk figure:first-child figcaption {
+    margin-top: 22px;
+  }
+  .case .opening h2 {
+    font-size: clamp(32px, 9vw, 50px);
+    line-height: 1.13;
+  }
+  .intro h2,
+  .copy h2 {
+    font-size: clamp(30px, 8.1vw, 42px);
+  }
+  .views {
+    column-gap: 16px;
+  }
+  .views label {
+    gap: 7px;
+  }
+}

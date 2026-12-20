@@ -6,7 +6,9 @@ export const height = 160;
 
 export function draw() {
   const sk = createSketch({ seed: 905, width, height });
-  sk.leaf([52, 146], deg(-172), 46, 15, { bend: -0.12, pencil: false });
+  sk.leaf([59, 149], deg(-166), 52, 16, { bend: -0.09, pencil: false });
+  sk.leaf([62, 146], deg(-105), 40, 12, { bend: 0.22, color: COLORS.green[2] });
+  sk.leaf([165, 97], deg(-32), 46, 13, { bend: -0.2, color: COLORS.green[1] });
   sk.cyme([58, 150], deg(-44), 214, 1, {
     arc: 0.004,
     coil: 0.12,

@@ -100,6 +100,121 @@
 .type-process > .chapter-heading {
   margin-bottom: 44px;
 }
+/* Both sides of a postcard, typeset with the actual webfont. */
+.type-post {
+  margin: 0 0 clamp(56px, 8vw, 120px);
+}
+.type-post-desk {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  background:
+    linear-gradient(128deg, #bacbe057 4%, transparent 36%, #13203959 68%, transparent 83%),
+    url("/sketchbook/paper.webp") center / 380px, #41597b;
+  background-blend-mode: normal, multiply, normal;
+}
+.type-post-front,
+.type-post-back {
+  position: absolute;
+  background: #fcf6e8 url("/sketchbook/paper.webp") center / 320px;
+  box-shadow: 0 0.18cqw 0.12cqw #9a8f7e, 0 0.35cqw 0.55cqw #15182261,
+    1.2cqw 2.4cqw 3.3cqw #10192975;
+}
+.type-post-front {
+  top: 9%;
+  left: 10%;
+  width: 35%;
+  height: 82%;
+  transform: rotate(-9deg);
+  outline: 0.12cqw solid #547195;
+  outline-offset: -1.5cqw;
+  display: grid;
+  place-items: center;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 3cqw 0;
+  color: #35547f;
+  font-size: 4.1cqw;
+}
+.type-post-front img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.type-post-back {
+  left: 41%;
+  top: 26%;
+  width: 50%;
+  height: 58%;
+  transform: rotate(7deg);
+  padding: 5cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 4cqw;
+  line-height: 1.35;
+}
+.type-post-back::after {
+  content: "";
+  position: absolute;
+  bottom: 17%;
+  right: 6%;
+  width: 29%;
+  height: 42%;
+  background: repeating-linear-gradient(transparent 0 4cqw, #73675999 4cqw 4.13cqw);
+}
+.type-post-stamp {
+  position: absolute;
+  right: 6%;
+  top: 9%;
+  padding: 0.6cqw 1cqw;
+  outline: 0.4cqw dotted var(--paper);
+  outline-offset: -0.15cqw;
+  background: #dda2a5;
+  color: #6c3243;
+}
+.type-post-back .hand-hearts {
+  color: #994962;
+  margin-top: 3cqw;
+}
+.type-post figcaption {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 54ch);
+  gap: 12px 40px;
+  color: var(--text);
+  line-height: 1.6;
+}
+.case-page .next-chemical h2 {
+  font-family: chemical, sans-serif;
+  letter-spacing: 0;
+}
+@media (max-width: 760px) {
+  .type-post-desk {
+    aspect-ratio: 0.82;
+  }
+  .type-post-front {
+    width: 54%;
+    height: 62%;
+    left: 12%;
+    top: 6%;
+    font-size: 6cqw;
+    padding-block: 4cqw;
+  }
+  .type-post-back {
+    width: 76%;
+    height: 44%;
+    top: 48%;
+    left: 17%;
+    font-size: 6cqw;
+    padding-inline: 6cqw;
+  }
+  .type-post figcaption {
+    grid-template-columns: 1fr;
+    font-size: 15px;
+  }
+}
 /* the tester is a pad of paper to write on */
 .type-tester {
   position: relative;

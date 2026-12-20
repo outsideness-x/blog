@@ -53,6 +53,8 @@ export function draw() {
   });
   leaf([186, 506], deg(-18), 80, 21, { bend: 0.08, color: COLORS.green[1] });
   leaf([189, 430], deg(-162), 60, 16, { bend: -0.14 });
+  leaf([187, 404], deg(-38), 78, 20, { bend: -0.15, color: COLORS.green[2] });
+  leaf([170, 596], deg(-136), 63, 18, { bend: -0.13, twist: 0.42, color: COLORS.green[1] });
 
   // a side shoot from the third leaf's axil
   cyme([184, 514], deg(-146), 150, -1, {
@@ -164,6 +166,14 @@ export function draw() {
     );
     pencilLine(ring, { opacity: k ? 0.3 : 0.5, w: 0.85, jitter: 0.25 });
   }
+  // Compass prick marks and light construction lines around the study.
+  for (let k = 0; k < 36; k++) {
+    const a = deg(10 * k);
+    const major = k % 9 === 0;
+    pencilLine([polar(figC, figR - (major ? 11 : 4), a), polar(figC, figR + (major ? 13 : 1), a)], {
+      w: major ? 1.14 : 0.72, opacity: major ? 0.8 : 0.44, jitter: 0.25,
+    });
+  }
   const figRot = deg(-14);
   for (let k = 0; k < 5; k++) {
     const a = figRot + (k * 2 * Math.PI) / 5;
@@ -173,7 +183,7 @@ export function draw() {
       jitter: 0.2,
     });
   }
-  flower(figC, 54, {
+  flower(figC, 62, {
     rotation: figRot,
     detail: true,
     color: COLORS.blue[1],
@@ -198,7 +208,7 @@ export function draw() {
 
   // colour swatches: a loaded brush, lighter where it ran out
   const swatch = (x, y, w, h, color, dark) => {
-    const c = begin("swatch");
+    begin("swatch");
     const box = (reach) => [
       [x, y + 1],
       [x + w * reach * 0.5, y - 0.4],
@@ -220,7 +230,15 @@ export function draw() {
       smooth: false,
       opacity: 0.3,
     });
-    return c;
+    for (let i = 0; i < 26; i++) {
+      const row = y + rnd(-1, h + 1);
+      const stop = x + w + rnd(-4, 6);
+      inkStroke([[x + w * 0.44, row], [stop - 6, row - 0.34], [stop, row + rnd(-1, 1)]], {
+        color: i % 4 ? color : "#ffffef",
+        w: rnd(0.38, 1.58), opacity: rnd(0.31, 0.78), tin: 7, tout: 2,
+      });
+      sk.dotWash([rnd(x, x + w * 0.6), row], rnd(0.19, 0.97), dark, 0.46);
+    }
   };
   swatch(334, 346, 42, 28, COLORS.blue[0], COLORS.blueDark);
   swatch(400, 348, 42, 28, COLORS.pink[0], COLORS.pinkDark);
@@ -235,16 +253,7 @@ export function draw() {
     [318, 392, 1.1, COLORS.blue[2]],
     [228, 612, 1.4, COLORS.green[0]],
     [236, 604, 0.8, COLORS.green[0]],
-  ].forEach(([x, y, r, col]) =>
-    wash(
-      Array.from({ length: 7 }, (_, k) =>
-        polar([x, y], r * rnd(0.8, 1.25), (k / 7) * Math.PI * 2),
-      ),
-      col,
-      "wash",
-      { opacity: 0.8 },
-    ),
-  );
+  ].forEach(([x, y, r, col]) => sk.dotWash([x, y], r, col, 0.8, "wash"));
 
   sk.arrow([58, 132], [76, 188], -0.32); // "buds start pink" → the left coil
   sk.arrow([250, 178], [236, 224], 0.28); // "…and open blue" → an open flower

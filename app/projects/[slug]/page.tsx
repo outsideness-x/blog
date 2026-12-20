@@ -1,12 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/projects";
-import { T } from "@/components/text";
+import { projects, works } from "@/lib/projects";
+import { T, type Bilingual } from "@/components/text";
 import { CaseCover } from "@/components/case-cover";
 import { Arrow } from "@/components/marks";
 import { OrotStudy, DipleStudy, InkeptStudy } from "@/components/case-studies";
 import { SITE_URL } from "@/lib/site";
+import "./plates.css";
+
+const chapters: Record<string, (Bilingual & { id: string })[]> = {
+  orot: [
+    { id: "hangul", en: "Hangul", ru: "Хангыль" },
+    { id: "reading", en: "Reading", ru: "Чтение" },
+    { id: "lightstick", en: "Lightstick", ru: "Лайтстик" },
+    { id: "motion", en: "Motion", ru: "Движение" },
+    { id: "beyond", en: "Brand", ru: "Бренд" },
+  ],
+  diple: [
+    { id: "page", en: "The page", ru: "Страница" },
+    { id: "margin", en: "The margin", ru: "Поля" },
+    { id: "desk", en: "Writing on Mac", ru: "Текст на Mac" },
+    { id: "motion", en: "Motion", ru: "Движение" },
+  ],
+  inkept: [
+    { id: "ink", en: "The icon", ru: "Иконка" },
+    { id: "workspace", en: "Workspace", ru: "Заметки" },
+    { id: "typst", en: "Typst", ru: "Typst" },
+    { id: "recall", en: "Recall", ru: "Карточки" },
+    { id: "night", en: "Night", ru: "Тёмная тема" },
+  ],
+};
 
 const categories: Record<string, string> = {
   orot: "EducationalApplication",
@@ -34,7 +58,8 @@ export function generateMetadata({
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) notFound();
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const next = works[(works.indexOf(project) + 1) % works.length];
+  const contents = chapters[project.slug];
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -46,7 +71,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     author: { "@type": "Person", name: "Alex", url: SITE_URL },
   };
   return (
-    <article className={`case-page case-${project.slug}`}>
+    <article className={`case-page folio case-${project.slug}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -92,7 +117,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <section className="case-overview">
           <div>
             <p className="eyebrow">
-              <T en="THE IDEA" ru="ИДЕЯ" />
+              <T en="THE BRIEF" ru="ЗАДАЧА" />
             </p>
             <h2>
               <T {...project.thesis} />
@@ -102,6 +127,13 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <T {...project.overview} />
           </p>
         </section>
+        <nav className="folio-index" aria-label="Chapters / Главы">
+          {contents.map(({ id, en, ru }, index) => (
+            <a key={id} href={`#${id}`}>
+              <span>0{index + 1}</span> <T en={en} ru={ru} />
+            </a>
+          ))}
+        </nav>
         {project.slug === "orot" ? (
           <OrotStudy />
         ) : project.slug === "diple" ? (
@@ -109,37 +141,17 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         ) : (
           <InkeptStudy />
         )}
-        <section className="case-details">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">
-                <T
-                  en="DESIGN DECISIONS, IN THE PRODUCT"
-                  ru="ДИЗАЙН-РЕШЕНИЯ В ПРОДУКТЕ"
-                />
-              </p>
-              <h2>
-                <T en="What ties it together." ru="Что собирает всё вместе." />
-              </h2>
-            </div>
-            <span className="hand hand-hearts">
-              <T
-                en="from the idea to the last interaction."
-                ru="от идеи до последнего взаимодействия."
-              />
-            </span>
+        <section className="folio-notes">
+          <div>
+            <p className="eyebrow">{project.name} / {project.platform}</p>
+            <h2><T en="Product notes" ru="О приложении" /></h2>
           </div>
-          <div className="case-feature-grid">
-            {project.features.map((feature, index) => (
-              <div key={index}>
-                <span className="feature-number">0{index + 1}</span>
-                <h3>
-                  <T {...feature.title} />
-                </h3>
-                <p>
-                  <T {...feature.text} />
-                </p>
-              </div>
+          <div>
+            {project.features.map((feature) => (
+              <details key={feature.title.en}>
+                <summary><T {...feature.title} /></summary>
+                <p><T {...feature.text} /></p>
+              </details>
             ))}
           </div>
         </section>
@@ -149,7 +161,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <T en="HAVE SOMETHING IN MIND?" ru="ЕСТЬ ИДЕЯ ПРОДУКТА?" />
             </p>
             <h2>
-              <T en="Let’s make your next one." ru="Создадим ваш." />
+              <T en="Let’s talk it through." ru="Давайте обсудим." />
             </h2>
           </div>
           <div className="case-contact-actions">
@@ -179,6 +191,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             )}
           </div>
         </section>
+        <div className="folio-end">
+          {project.slug === "orot" && (
+            <a href="https://www.pexels.com/video/nighttime-urban-train-crossing-surveillance-40718715/">
+              <T en="Night footage" ru="Ночные съёмки" /> · 정규송 Nui MALAMA
+            </a>
+          )}
+          <a href="#case-top"><T en="Back to top" ru="К началу" /> ↑</a>
+        </div>
         <Link
           href={`/projects/${next.slug}`}
           className={`next-project next-${next.slug}`}
